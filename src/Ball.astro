@@ -1,0 +1,43 @@
+---
+// 14x14 pixel golf ball. Each character is one pixel:
+// o = outline, w = white, s = shade, d = dimple, . = transparent.
+const sprite = [
+  "....oooooo....",
+  "..oowwwwwwoo..",
+  ".owwwwwwwwwso.",
+  ".owwdwwwwwwso.",
+  "owwwwwwwdwwsso",
+  "owwwwwwwwwwsso",
+  "owwdwwwdwwwsso",
+  "owwwwwwwwwwsso",
+  "owwwwwdwwwssso",
+  "owwdwwwwwsssso",
+  ".owwwwwwsssso.",
+  ".osssssssssso.",
+  "..oossssssoo..",
+  "....oooooo....",
+];
+
+const colors: Record<string, string> = {
+  o: "var(--dark)",
+  w: "#fbfaf2",
+  s: "#c8c6b8",
+  d: "#dcdacd",
+};
+
+const pixels = sprite.flatMap((row, y) =>
+  [...row].flatMap((char, x) => (char in colors ? [{ x, y, fill: colors[char] }] : [])),
+);
+---
+
+<svg viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+  {pixels.map(({ x, y, fill }) => <rect x={x} y={y} width="1" height="1" fill={fill} />)}
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

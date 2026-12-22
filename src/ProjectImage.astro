@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import { drawPlaceholder } from "./art/placeholder";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  sizes: string;
+  /** Loads the image right away instead of when it scrolls into view. */
+  eager?: boolean;
+  /** Hides the image from screen readers where a title already names the project. */
+  decorative?: boolean;
+}
+const { project, sizes, eager = false, decorative = false } = Astro.props;
+const { image, imageAlt, imageFit, title } = project.data;
+const art = image ? null : drawPlaceholder();
+---
+
+<div class:list={["project-image", image && imageFit]}>
+  {image && <Image src={image} alt={decorative ? "" : imageAlt ?? `${title} preview`} widths={[480, 800, 1280]} sizes={sizes} loading={eager ? "eager" : "lazy"} />}
+  {art && (
+    <svg viewBox={`0 0 ${art.width} ${art.height}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">
+      {art.paths.map(({ fill, d }) => <path fill={fill} d={d} />)}
+    </svg>
+    <span class="image-pending">IMAGE COMING SOON</span>
+  )}
+</div>
+
+<style>
+  .project-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--pine); }
+  .project-image :global(img), svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .logo { padding: 6%; background: #fffdf5; }
+  .logo :global(img) { object-fit: contain; }
+  .image-pending { position: absolute; right: 0; bottom: 9%; left: 0; color: var(--muted); font: 300 13px/1.5 var(--mono); text-align: center; }
+</style>

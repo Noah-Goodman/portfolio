@@ -1,11 +1,16 @@
 ---
 import Navbar from "./Navbar.astro";
+import Theme from "./Theme.astro";
 
 interface Props {
   title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Noah Goodman is a Computer Science student at Emory University building thoughtful software.",
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -13,26 +18,43 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1b3a2d" />
-    <meta
-      name="description"
-      content="Noah Goodman is a Computer Science student at Emory University building thoughtful software."
-    />
+    <meta name="theme-color" content="#f8f1d9" />
+    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Press+Start+2P&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
+    <Theme />
   </head>
   <body>
-    <header class="topbar">
+    <a class="skip-link" href="#main" data-static-link>Skip to content</a>
+    <header class="topbar" data-topbar>
       <Navbar />
     </header>
-    <main>
+    <main id="main">
       <slot />
     </main>
   </body>
 </html>
+
+<script>
+  const topbar = document.querySelector<HTMLElement>("[data-topbar]")!;
+  const update = () => topbar.toggleAttribute("data-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+</script>
+
+<style>
+  /* Frosted glass: the page starts underneath the bar, so the scene shows through it. */
+  .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--topbar-height); margin-bottom: calc(-1 * var(--topbar-height)); padding: 0 clamp(16px, 4vw, 64px); background: rgb(248 241 217 / .6); color: var(--dark); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); transition: box-shadow .3s; }
+  .topbar[data-scrolled] { box-shadow: 0 4px 16px rgb(20 45 39 / .22); }
+  .topbar :global(:focus-visible) { outline-color: var(--dark); outline-offset: 2px; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .topbar { background: rgb(248 241 217 / .95); } }
+  @media (prefers-reduced-transparency: reduce) { .topbar { background: var(--cream); } }
+  .skip-link { position: fixed; top: 12px; left: 12px; z-index: 50; padding: 12px; background: var(--cream); color: var(--dark); transform: translateY(-150%); }
+  .skip-link:focus { transform: translateY(0); }
+</style>
