@@ -55,6 +55,8 @@ These come from `AGENTS.md`:
   is in `src/data/resume.ts`. Each experience and project header links to its page, with an icon on the right. The bullet
   points show below the headers on wide screens and are hidden at 960px and below. They are in both `src/data/resume.ts`
   and the Markdown files in `src/content/projects/`, so a wording change goes in both.
+  An orange "Download as PDF" pill stays in the bottom right corner while the page scrolls. It downloads
+  `public/Noah_Goodman_Resume.pdf`, so replace that file when the resume changes. It doesn't print.
 - **Shot animation:** "Play the range" uses the same scene and golfer. The ball flies behind glass that is already broken. The broken openings sit on both sides so the golfer
   stays visible. Clicking an opening goes to that project's page. Older cracks fade so the text is easier to read.
   One dark green bar at the top holds the scroll hint, the shot count and the "Esc to exit" button. There is no bottom bar.
