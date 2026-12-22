@@ -1,0 +1,383 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { render } from "astro:content";
+import Layout from "./Layout.astro";
+import ProjectImage from "./ProjectImage.astro";
+import { entryPath } from "./data/entries";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  previous?: CollectionEntry<"projects">;
+  next?: CollectionEntry<"projects">;
+}
+
+const { project, previous, next } = Astro.props;
+const {
+  title,
+  description,
+  kind,
+  placeholder,
+  role,
+  dates,
+  stack,
+  metric,
+  links,
+  collection,
+} = project.data;
+// Until an entry has its own description, its page shows the role instead.
+const summary = placeholder && !collection ? role : description;
+const { Content } = await render(project);
+const hasStory = Boolean(project.body?.trim());
+const hasFacts = Boolean(
+  role || dates || metric || stack.length || links.length,
+);
+---
+
+<Layout
+  title={`${title} | Noah Goodman`}
+  description={placeholder ? undefined : description}
+>
+  <article>
+    <header class="project-header" data-project-header>
+      <canvas data-header-scene aria-hidden="true"></canvas>
+      <div class="header-inner">
+        <a class="back-link" href="/#projects">
+          <span aria-hidden="true">←</span>{" "}
+          {kind === "experience" ? "All work" : "All projects"}
+        </a>
+        <div data-header-copy>
+          <h1>{title}</h1>
+          {summary && <p>{summary}</p>}
+        </div>
+      </div>
+    </header>
+    <div class="project-body">
+      <div class="project-picture">
+        <ProjectImage
+          project={project}
+          sizes="(max-width: 1100px) 90vw, 1000px"
+          eager
+        />
+      </div>
+      <div class:list={["project-columns", hasFacts && "with-facts"]}>
+        <div class="project-story">
+          {hasStory && <Content />}
+          {!hasStory && !collection && (
+            <p class="pending">The full write-up for {title} is coming soon.</p>
+          )}
+          {collection?.length === 0 && (
+            <p class="pending">The project list is coming soon.</p>
+          )}
+        </div>
+        {hasFacts && (
+          <aside aria-label="Details">
+            {role && (
+              <>
+                <h2>Role</h2>
+                <p>{role}</p>
+              </>
+            )}
+            {dates && (
+              <>
+                <h2>Dates</h2>
+                <p>{dates}</p>
+              </>
+            )}
+            {metric && (
+              <>
+                <h2>Result</h2>
+                <p>{metric}</p>
+              </>
+            )}
+            {stack.length > 0 && (
+              <>
+                <h2>Built with</h2>
+                <ul class="stack">
+                  {stack.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {links.length > 0 && (
+              <>
+                <h2>Links</h2>
+                <ul>
+                  {links.map(({ label, url }) => (
+                    <li>
+                      <a href={url} target="_blank" rel="noopener noreferrer">
+                        {label} <span aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
+        )}
+      </div>
+      {collection && collection.length > 0 && (
+        <ul class="collection">
+          {collection.map((item) => (
+            <li>
+              <h2>{item.title}</h2>
+              <p>{item.description}</p>
+              {item.stack.length > 0 && (
+                <ul class="stack">
+                  {item.stack.map((name) => (
+                    <li>{name}</li>
+                  ))}
+                </ul>
+              )}
+              {item.links.length > 0 && (
+                <p class="collection-links">
+                  {item.links.map(({ label, url }) => (
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${item.title}: ${label}`}
+                    >
+                      {label} <span aria-hidden="true">↗</span>
+                    </a>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <nav class="more-projects" aria-label="More work">
+        {previous && (
+          <a href={entryPath(previous)}>
+            <span>← Previous</span>
+            <strong>{previous.data.title}</strong>
+          </a>
+        )}
+        {next && (
+          <a class="next" href={entryPath(next)}>
+            <span>Next →</span>
+            <strong>{next.data.title}</strong>
+          </a>
+        )}
+      </nav>
+    </div>
+  </article>
+</Layout>
+
+<script>
+  import { setupHeader } from "./scripts/header";
+  const header = document.querySelector<HTMLElement>("[data-project-header]");
+  if (header) setupHeader(header);
+</script>
+
+<style>
+  .project-header {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(
+      var(--sky-top),
+      var(--sky-bottom) 60%,
+      var(--grass) 60%
+    );
+    color: var(--dark);
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .header-inner,
+  .project-body {
+    max-width: 1088px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 44px);
+  }
+  .header-inner {
+    padding-top: calc(var(--topbar-height) + 32px);
+    padding-bottom: 280px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 40px;
+    padding: 4px 0;
+    font-size: 14px;
+    font-weight: 500;
+    text-underline-offset: 5px;
+  }
+  h1 {
+    margin: 0 0 20px;
+    font: 500 clamp(34px, 6.2vw, 68px)/1.1 var(--mono);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  header p {
+    max-width: 58ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .project-body {
+    padding-bottom: 72px;
+  }
+  .project-picture {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-top: -150px;
+    border: 6px solid var(--cream);
+  }
+  .project-columns {
+    display: grid;
+    gap: 48px;
+    margin-top: 48px;
+  }
+  .with-facts {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  .project-story {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .project-story > :global(:first-child) {
+    margin-top: 0;
+  }
+  .project-story :global(h2) {
+    margin: 40px 0 14px;
+    font: 500 21px/1.4 var(--mono);
+  }
+  .project-story :global(h3) {
+    margin: 32px 0 10px;
+    font: 500 17px/1.5 var(--mono);
+  }
+  .project-story :global(a) {
+    color: var(--orange);
+    text-underline-offset: 4px;
+  }
+  .project-story :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .pending {
+    color: var(--muted);
+    font-weight: 300;
+  }
+  aside {
+    align-self: start;
+    padding: 24px;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  aside h2 {
+    margin: 24px 0 8px;
+    color: var(--rust);
+    font: 500 13px/1.6 var(--mono);
+  }
+  aside h2:first-child {
+    margin-top: 0;
+  }
+  aside p {
+    margin: 0;
+  }
+  aside ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  aside a {
+    text-underline-offset: 4px;
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .stack li {
+    padding: 3px 8px;
+    background: #dfe3bd;
+    font-size: 13px;
+  }
+  .collection {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .collection > li {
+    padding: 24px;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .collection h2 {
+    margin: 0 0 8px;
+    font: 500 18px/1.5 var(--mono);
+  }
+  .collection p {
+    margin: 0;
+  }
+  .collection .stack {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .collection .collection-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .collection-links a {
+    text-underline-offset: 4px;
+  }
+  .more-projects {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  .more-projects a {
+    display: grid;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .more-projects span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 300;
+  }
+  .more-projects strong {
+    font: 500 17px/1.5 var(--mono);
+  }
+  .more-projects a:hover strong {
+    color: var(--orange);
+  }
+  .next {
+    margin-left: auto;
+    text-align: right;
+  }
+  @media (max-width: 760px) {
+    .with-facts {
+      grid-template-columns: 1fr;
+    }
+    .header-inner {
+      padding-bottom: 200px;
+    }
+    .project-picture {
+      margin-top: -90px;
+      border-width: 4px;
+    }
+  }
+</style>

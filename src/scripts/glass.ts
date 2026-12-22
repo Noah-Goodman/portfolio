@@ -1,8 +1,9 @@
 import { random } from "../art/pixels";
 
-type Point = [number, number];
-type Hole = { x: number; y: number; radius: number; points: Point[]; index: number };
-type Shard = { element: HTMLCanvasElement; dx: number; dy: number; spin: number; delay: number; fall: number };
+export type Point = [number, number];
+/** `reach` stretches or shortens the cracks. */
+type Hole = { x: number; y: number; radius: number; points: Point[]; index: number; reach?: number };
+export type Shard = { element: HTMLCanvasElement; dx: number; dy: number; spin: number; delay: number; fall: number };
 type GlassShot = {
   hole: Hole;
   card: HTMLElement;
@@ -37,7 +38,7 @@ function pixelPolygon(points: Point[]): Point[] {
   return result;
 }
 
-function trace(c: CanvasRenderingContext2D, points: Point[], close = false) {
+export function trace(c: CanvasRenderingContext2D, points: Point[], close = false) {
   c.beginPath();
   c.moveTo(...points[0]!);
   const segments = close ? points.length : points.length - 1;
@@ -54,7 +55,7 @@ function trace(c: CanvasRenderingContext2D, points: Point[], close = false) {
   if (close) c.closePath();
 }
 
-function canvas(width: number, height: number) {
+export function canvas(width: number, height: number) {
   const element = document.createElement("canvas");
   // Two CSS pixels per backing pixel keep the glass crisp without retina-sized textures.
   element.width = Math.max(1, Math.ceil(width / 2));
@@ -66,7 +67,7 @@ function canvas(width: number, height: number) {
   return { element, c };
 }
 
-function makeHole(index: number, x: number, y: number, radius: number): Hole {
+export function makeHole(index: number, x: number, y: number, radius: number): Hole {
   const rng = random(3701 + index * 127);
   const points: Point[] = Array.from({ length: 28 }, (_, i) => {
     const angle = i / 28 * TAU;
@@ -78,9 +79,9 @@ function makeHole(index: number, x: number, y: number, radius: number): Hole {
 
 /** Places the holes on both sides of a clear center lane, so the golfer stays in view. */
 function layoutHoles(count: number, width: number, height: number): Hole[] {
-  // Clears the top bar, the toolbar and the footer.
+  // Clears the top bar and the toolbar, with a margin below.
   const top = 120;
-  const usable = height - 172;
+  const usable = height - 144;
   const lane = Math.max(150, width * .17);
   const left = Math.ceil(count / 2);
   const options = [1, 2].map((columns) => {
@@ -102,12 +103,12 @@ function layoutHoles(count: number, width: number, height: number): Hole[] {
   });
 }
 
-function paintCracks(c: CanvasRenderingContext2D, hole: Hole, colors: Palette) {
+export function paintCracks(c: CanvasRenderingContext2D, hole: Hole, colors: Palette) {
   const rng = random(7127 + hole.index * 449);
   const arms: Point[][] = [];
   for (let i = 0; i < 15; i++) {
     const angle = (i + .35 + (rng() - .5) * .35) / 15 * TAU;
-    const length = hole.radius * (.35 + (i % 4 === 0 ? 1.5 : .8) * rng());
+    const length = (hole.reach ?? 1) * hole.radius * (.35 + (i % 4 === 0 ? 1.5 : .8) * rng());
     const points: Point[] = [];
     for (let j = 0; j <= 4; j++) {
       const t = j / 4;
@@ -155,7 +156,7 @@ function paintCracks(c: CanvasRenderingContext2D, hole: Hole, colors: Palette) {
   c.globalAlpha = 1;
 }
 
-function makeRim(hole: Hole, colors: Palette) {
+export function makeRim(hole: Hole, colors: Palette) {
   const extent = Math.ceil(hole.radius * 1.35 / 4) * 4;
   const { element, c } = canvas(extent * 2, extent * 2);
   element.style.left = `${hole.x - extent}px`;
@@ -208,7 +209,7 @@ function makeShard(points: Point[], hole: Hole, rng: () => number, index: number
   return { element, dx: (x - hole.x) * (.35 + rng() * .45), dy: (y - hole.y) * (.3 + rng() * .4) - 35 - rng() * 55, spin: (rng() - .5) * 260, delay: rng() * .035, fall: height - hole.y + hole.radius * 2 + rng() * 80 };
 }
 
-function makeShards(hole: Hole, height: number, colors: Palette) {
+export function makeShards(hole: Hole, height: number, colors: Palette) {
   const rng = random(4427 + hole.index * 211);
   const shards: Shard[] = [];
   const center: Point = [hole.x + hole.radius * .07, hole.y - hole.radius * .05];
@@ -224,11 +225,15 @@ function makeShards(hole: Hole, height: number, colors: Palette) {
   return shards;
 }
 
+export function readPalette(element: HTMLElement): Palette {
+  const styles = getComputedStyle(element);
+  const color = (name: string) => styles.getPropertyValue(name).trim();
+  return { dark: color("--dark"), glass: color("--glass"), glassShade: color("--glass-shade") };
+}
+
 export function createGlass(stage: HTMLElement, cards: HTMLElement[]) {
   const { width, height } = stage.getBoundingClientRect();
-  const computed = getComputedStyle(stage);
-  const color = (name: string) => computed.getPropertyValue(name).trim();
-  const colors: Palette = { dark: color("--dark"), glass: color("--glass"), glassShade: color("--glass-shade") };
+  const colors = readPalette(stage);
   const crackLayer = stage.querySelector<HTMLElement>("[data-crack-layer]")!;
   const rimLayer = stage.querySelector<HTMLElement>("[data-rim-layer]")!;
   const shardLayer = stage.querySelector<HTMLElement>("[data-shard-layer]")!;

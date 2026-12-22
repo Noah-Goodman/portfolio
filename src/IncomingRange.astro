@@ -1,60 +1,130 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import Ball from "./Ball.astro";
+import GlassCta from "./GlassCta.astro";
 import Golfer from "./Golfer.astro";
 import ProjectImage from "./ProjectImage.astro";
+import { entryPath } from "./data/entries";
 import { profileLinks } from "./data/profile";
 
-interface Props { projects: CollectionEntry<"projects">[] }
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
 const { projects } = Astro.props;
-const resume = profileLinks.find(({ label, href }) => label === "Resume" && href);
+const resume = profileLinks.find(
+  ({ label, href }) => label === "Resume" && href,
+);
 ---
 
 <div class="incoming-portfolio" id="top">
   <section class="hero" aria-labelledby="intro-title" data-hero>
-    <div class="hero-scene" aria-hidden="true">
+    <div class="hero-scene" data-hero-range aria-hidden="true">
       <canvas data-hero-scene></canvas>
-      <div class="hero-golfer" data-hero-golfer><Golfer /></div>
-      <div class="hero-ball" data-hero-ball><Ball /></div>
+      <div class="hero-golfer" data-hero-golfer>
+        <Golfer />
+      </div>
+      <div class="hero-ball" data-hero-ball>
+        <Ball />
+      </div>
     </div>
     <div class="hero-inner">
       <div class="hero-copy" data-hero-copy>
         <p class="eyebrow">SOFTWARE ENGINEER</p>
-        <h1 id="intro-title">NOAH<br />GOODMAN</h1>
-        <p class="intro-copy">Computer Science at Emory University, Class of 2027. Economics minor. Looking for software engineering roles.</p>
+        <h1 id="intro-title">
+          NOAH
+          <br />
+          GOODMAN
+        </h1>
+        <p class="intro-copy">
+          Computer Science at Emory University, Class of 2027. Economics minor.
+        </p>
       </div>
-      <div class="hero-actions">
-        <a class="pixel-button primary" href="#projects" data-static-link>SEE PROJECTS <span aria-hidden="true">↓</span></a>
-        {resume?.href && <a class="pixel-button" href={resume.href}>RESUME</a>}
-        <button class="pixel-button start-animation" type="button" data-start-animation aria-controls="range-stage" disabled>PLAY THE RANGE <span aria-hidden="true">▶</span></button>
+      <div class="hero-actions" data-hero-actions>
+        <a class="pixel-pill orange" href="#projects" data-static-link>
+          See Projects <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+        {resume?.href && (
+          <a class="pixel-pill" href={resume.href}>
+            Resume
+          </a>
+        )}
       </div>
     </div>
+    <GlassCta />
   </section>
 
-  <section class="project-section" id="projects" aria-labelledby="projects-title">
-    <div class="section-heading"><h2 id="projects-title">SELECTED WORK</h2><span>{String(projects.length).padStart(2, "0")} PROJECTS & EXPERIENCE</span></div>
+  <section
+    class="project-section"
+    id="projects"
+    aria-labelledby="projects-title"
+  >
+    <div class="section-heading">
+      <h2 id="projects-title">SELECTED WORK</h2>
+      <span>
+        {String(projects.length).padStart(2, "0")} PROJECTS & EXPERIENCE
+      </span>
+    </div>
     <div class="range-stage" id="range-stage">
       <div class="stage-toolbar">
         <span class="range-title">THE RANGE</span>
-        <span class="shot-count" data-shot-count>SHOT 1 / {projects.length}</span>
-        <button type="button" data-exit-animation>EXIT ANIMATION <span aria-hidden="true">↗</span></button>
+        <span class="scroll-cue" data-scroll-cue>SCROLL TO TAKE A SHOT ↓</span>
+        <div class="stage-controls">
+          <span class="shot-count" data-shot-count>
+            SHOT 1 / {projects.length}
+          </span>
+          <button type="button" data-exit-animation>ESC TO EXIT</button>
+        </div>
       </div>
       <div class="scenery" aria-hidden="true">
         <canvas data-range-background></canvas>
-        <div class="golfer" data-golfer><Golfer /></div>
+        <div class="golfer" data-golfer>
+          <Golfer />
+        </div>
         <div class="glass-glare"></div>
       </div>
       <div class="project-grid">
         {projects.map((project) => (
-          <article class="project-card" id={`project-${project.id}`} data-project-card data-title={project.data.title} aria-labelledby={`title-${project.id}`}>
+          <article
+            class="project-card"
+            id={`project-${project.id}`}
+            data-project-card
+            data-title={project.data.title}
+            aria-labelledby={`title-${project.id}`}
+          >
             <div class="project-hole">
-              <div class="card-image"><ProjectImage project={project} sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 410px" decorative /></div>
+              <div class="card-image">
+                <ProjectImage
+                  project={project}
+                  sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 410px"
+                  decorative
+                />
+              </div>
               <div class="project-copy">
-                <h3 id={`title-${project.id}`}><a class="project-link" href={`/projects/${project.id}`} data-project-link>{project.data.title}</a></h3>
+                <h3 id={`title-${project.id}`}>
+                  <a
+                    class="project-link"
+                    href={entryPath(project)}
+                    data-project-link
+                  >
+                    {project.data.title}
+                  </a>
+                </h3>
                 <p class="project-description">{project.data.description}</p>
-                {project.data.stack.length > 0 && <ul class="project-stack">{project.data.stack.map((item) => <li>{item}</li>)}</ul>}
-                {project.data.metric && <p class="project-metric">{project.data.metric}</p>}
-                <span class="view-project" aria-hidden="true">VIEW PROJECT →</span>
+                {project.data.stack.length > 0 && (
+                  <ul class="project-stack">
+                    {project.data.stack.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+                {project.data.metric && (
+                  <p class="project-metric">{project.data.metric}</p>
+                )}
+                <span class="view-project" aria-hidden="true">
+                  {project.data.kind === "experience"
+                    ? "VIEW EXPERIENCE →"
+                    : "VIEW PROJECT →"}
+                </span>
               </div>
             </div>
           </article>
@@ -65,29 +135,35 @@ const resume = profileLinks.find(({ label, href }) => label === "Resume" && href
         <div class="rim-layer" data-rim-layer></div>
         <div class="shard-layer" data-shard-layer></div>
         <div class="ball-shadow" data-ball-shadow></div>
-        <div class="flying-ball" data-ball><Ball /></div>
-      </div>
-      <div class="stage-footer">
-        <span data-scroll-cue>SCROLL TO TAKE A SHOT ↓</span>
-        <nav class="shot-navigation" aria-label="Reveal a project">
-          {projects.map(({ data }, index) => <button type="button" data-reveal-shot={index} aria-label={`Reveal ${data.title}`} aria-pressed="false">{String(index + 1).padStart(2, "0")}</button>)}
-        </nav>
-        <span>ESC TO EXIT</span>
+        <div class="flying-ball" data-ball>
+          <Ball />
+        </div>
       </div>
     </div>
   </section>
-  <p class="animation-status sr-only" data-animation-status role="status" aria-live="polite"></p>
-  <footer class="page-footer"><span>NOAH GOODMAN</span><span>EMORY UNIVERSITY / CLASS OF 2027</span><a href="#top" data-static-link>BACK TO TOP ↑</a></footer>
+  <p
+    class="animation-status sr-only"
+    data-animation-status
+    role="status"
+    aria-live="polite"
+  ></p>
+  <footer class="page-footer">
+    <span>NOAH GOODMAN</span>
+    <span>EMORY UNIVERSITY / CLASS OF 2027</span>
+    <a href="#top" data-static-link>
+      BACK TO TOP ↑
+    </a>
+  </footer>
 </div>
 
 <script>
   import { setupHero } from "./scripts/hero";
   import { setupIncomingRange } from "./scripts/flight";
   const hero = document.querySelector<HTMLElement>("[data-hero]");
-  if (hero) setupHero(hero);
   const portfolio = document.querySelector<HTMLElement>(".incoming-portfolio");
-  if (portfolio) {
-    setupIncomingRange(portfolio, async () => {
+  if (hero && portfolio) {
+    const opening = setupHero(hero);
+    setupIncomingRange(portfolio, opening, async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
@@ -95,105 +171,512 @@ const resume = profileLinks.find(({ label, href }) => label === "Resume" && href
       gsap.registerPlugin(ScrollTrigger);
       return { gsap, ScrollTrigger };
     });
+    // The play button on other pages links here with #play.
+    if (location.hash === "#play") {
+      history.replaceState(history.state, "", location.pathname);
+      portfolio
+        .querySelector<HTMLButtonElement>("[data-start-animation]")!
+        .click();
+    }
   }
 </script>
 
 <style>
-  .hero { position: relative; display: grid; min-height: max(560px, calc(100svh - 76px)); overflow: hidden; isolation: isolate; background: linear-gradient(var(--sky-top), var(--sky-bottom) 58%, var(--grass) 58%); color: var(--dark); }
-  .hero-scene { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .hero-scene canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-  .hero-golfer, .hero-ball { position: absolute; visibility: hidden; }
-  .hero[data-ready] .hero-golfer, .hero[data-ready] .hero-ball { visibility: visible; }
-  .hero-ball { top: 0; left: 0; width: 168px; height: 168px; margin: -84px 0 0 -84px; }
-  .hero-inner { width: 100%; max-width: 1440px; margin: 0 auto; padding: calc(var(--topbar-height) + clamp(36px, 7vh, 80px)) clamp(24px, 6vw, 88px) 40px; }
-  .eyebrow { margin: 0 0 24px; color: var(--rust); font: 500 15px/1.6 var(--mono); letter-spacing: .08em; }
-  h1 { margin: 0 0 24px; font: 400 clamp(32px, 5.6vw, 80px)/1.3 var(--pixel); letter-spacing: -.06em; }
-  .intro-copy { max-width: 46ch; margin: 0; font-size: 17px; line-height: 1.7; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 104px; }
-  .pixel-button { display: inline-flex; align-items: center; gap: 16px; min-height: 52px; padding: 0 20px; border: 0; background: var(--cream); color: var(--dark); font: 500 14px/1.4 var(--mono); text-decoration: none; box-shadow: inset 0 -4px 0 #d9cda6, 0 0 0 4px var(--dark); }
-  .pixel-button.primary { background: var(--orange); box-shadow: inset 0 -4px 0 #cf6233, 0 0 0 4px var(--dark); }
-  .pixel-button:hover { background: #fff9e8; }
-  .pixel-button.primary:hover { background: #f79a68; }
-  .pixel-button:active { box-shadow: inset 0 4px 0 #d9cda6, 0 0 0 4px var(--dark); }
-  .hero .pixel-button:focus-visible { outline-color: var(--cream); outline-offset: 6px; }
-  .start-animation { display: none; }
-  .start-animation:disabled { cursor: wait; }
-  .project-section { max-width: 1440px; margin: auto; padding: 0 clamp(24px, 6vw, 88px) 72px; }
-  .section-heading { padding: 32px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  h2 { margin: 0; font: 500 22px/1.4 var(--mono); }
-  .section-heading > span { color: var(--muted); font-size: 13px; font-weight: 300; }
-  .range-stage { position: relative; }
-  .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .project-card { min-width: 0; scroll-margin-top: calc(var(--topbar-height) + 24px); }
-  .project-hole { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--cream); color: var(--dark); }
-  .card-image { aspect-ratio: 16 / 9; border-bottom: 4px solid var(--dark); }
-  .project-copy { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 22px 24px 26px; }
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: max(560px, calc(100svh - 76px));
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(
+      var(--sky-top),
+      var(--sky-bottom) 58%,
+      var(--grass) 58%
+    );
+    color: var(--dark);
+  }
+  .hero-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero-scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .hero-golfer,
+  .hero-ball {
+    position: absolute;
+    visibility: hidden;
+  }
+  .hero[data-ready] .hero-golfer,
+  .hero[data-ready] .hero-ball {
+    visibility: visible;
+  }
+  .hero-ball {
+    top: 0;
+    left: 0;
+    width: 168px;
+    height: 168px;
+    margin: -84px 0 0 -84px;
+  }
+  .hero-inner {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: calc(var(--topbar-height) + clamp(36px, 7vh, 80px))
+      clamp(24px, 6vw, 88px) 40px;
+  }
+  .eyebrow {
+    margin: 0 0 24px;
+    color: var(--rust);
+    font: 500 15px/1.6 var(--mono);
+    letter-spacing: 0.08em;
+  }
+  h1 {
+    margin: 0 0 24px;
+    font: 400 clamp(32px, 5.6vw, 80px)/1.3 var(--pixel);
+    letter-spacing: -0.06em;
+  }
+  .intro-copy {
+    max-width: 46ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 104px;
+  }
+  .hero-actions .arrow {
+    margin-left: 10px;
+  }
+  .hero-actions .pixel-pill:focus-visible {
+    outline-color: var(--cream);
+    outline-offset: 6px;
+  }
+  .project-section {
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 clamp(24px, 6vw, 88px) 72px;
+  }
+  .section-heading {
+    padding: 32px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  h2 {
+    margin: 0;
+    font: 500 22px/1.4 var(--mono);
+  }
+  .section-heading > span {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 300;
+  }
+  .range-stage {
+    position: relative;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .project-card {
+    min-width: 0;
+    scroll-margin-top: calc(var(--topbar-height) + 24px);
+  }
+  .project-hole {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--cream);
+    color: var(--dark);
+  }
+  .card-image {
+    aspect-ratio: 16 / 9;
+    border-bottom: 4px solid var(--dark);
+  }
+  .project-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: start;
+    padding: 22px 24px 26px;
+  }
+  /* Only in the project list: openings in the glass keep their shape and size. The dark background avoids a cream line
+     along the top edge while a card is enlarged. */
+  .incoming-portfolio:not(.is-playing) .project-hole {
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--dark);
+  }
+  .incoming-portfolio:not(.is-playing) .project-copy {
+    background: var(--cream);
+  }
+  @media (hover: hover) {
+    .incoming-portfolio:not(.is-playing) .project-card {
+      transition: transform 0.2s ease-out;
+    }
+    .incoming-portfolio:not(.is-playing) .project-card:hover {
+      transform: scale(1.025);
+    }
+  }
   /* The title link covers the whole card, or the whole opening in the glass. */
-  .project-link { text-decoration: none; }
-  .project-link::after { content: ""; position: absolute; inset: 0; }
-  .project-card:hover .project-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-  .project-card:focus-within .project-hole { outline: 4px solid var(--orange); outline-offset: 4px; }
-  .project-link:focus-visible { outline: 0; }
-  .view-project { margin-top: auto; padding-top: 22px; color: var(--rust); font: 500 13px/1.6 var(--mono); }
-  h3 { margin: 0 0 10px; font: 500 20px/1.4 var(--mono); overflow-wrap: anywhere; }
-  .project-description { margin: 0; font: 15px/1.7 var(--mono); }
-  .project-stack { padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-  .project-stack li { padding: 4px 8px; background: #dfe3bd; font-size: 12px; }
-  .project-metric { margin: 16px 0 0; color: var(--rust); font-size: 14px; font-weight: 500; }
-  .scenery, .range-effects, .stage-toolbar, .stage-footer { display: none; }
-  .page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; border-top: 1px solid var(--rule); padding: 28px clamp(24px, 6vw, 88px); color: var(--muted); font-size: 12px; font-weight: 300; }
-  .page-footer a { text-underline-offset: 4px; }
+  .project-link {
+    text-decoration: none;
+  }
+  .project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .project-card:hover .project-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .project-card:focus-within .project-hole {
+    outline: 4px solid var(--orange);
+    outline-offset: 4px;
+  }
+  .project-link:focus-visible {
+    outline: 0;
+  }
+  .view-project {
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--rust);
+    font: 500 13px/1.6 var(--mono);
+  }
+  h3 {
+    margin: 0 0 10px;
+    font: 500 20px/1.4 var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .project-description {
+    margin: 0;
+    font: 15px/1.7 var(--mono);
+  }
+  .project-stack {
+    padding: 0;
+    margin: 18px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+  .project-stack li {
+    padding: 4px 8px;
+    background: #dfe3bd;
+    font-size: 12px;
+  }
+  .project-metric {
+    margin: 16px 0 0;
+    color: var(--rust);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .scenery,
+  .range-effects,
+  .stage-toolbar {
+    display: none;
+  }
+  .page-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    border-top: 1px solid var(--rule);
+    padding: 28px clamp(24px, 6vw, 88px);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 300;
+  }
+  .page-footer a {
+    text-underline-offset: 4px;
+  }
   /* A last card alone in its row fills the row. */
   @media (min-width: 1051px) {
-    .incoming-portfolio:not(.is-playing) .project-card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
-    .incoming-portfolio:not(.is-playing) .project-card:last-child:nth-child(3n + 1) .project-hole { flex-direction: row; }
-    .incoming-portfolio:not(.is-playing) .project-card:last-child:nth-child(3n + 1) .card-image { width: calc((100% - 56px) / 3); border-right: 4px solid var(--dark); border-bottom: 0; }
+    .incoming-portfolio:not(.is-playing)
+      .project-card:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
+    }
+    .incoming-portfolio:not(.is-playing)
+      .project-card:last-child:nth-child(3n + 1)
+      .project-hole {
+      flex-direction: row;
+    }
+    .incoming-portfolio:not(.is-playing)
+      .project-card:last-child:nth-child(3n + 1)
+      .card-image {
+      width: calc((100% - 56px) / 3);
+      border-right: 4px solid var(--dark);
+      border-bottom: 0;
+    }
   }
   @media (min-width: 701px) and (max-width: 1050px) {
-    .incoming-portfolio:not(.is-playing) .project-card:last-child:nth-child(2n + 1) { grid-column: 1 / -1; }
-    .incoming-portfolio:not(.is-playing) .project-card:last-child:nth-child(2n + 1) .project-hole { flex-direction: row; }
-    .incoming-portfolio:not(.is-playing) .project-card:last-child:nth-child(2n + 1) .card-image { width: calc(50% - 14px); border-right: 4px solid var(--dark); border-bottom: 0; }
+    .incoming-portfolio:not(.is-playing)
+      .project-card:last-child:nth-child(2n + 1) {
+      grid-column: 1 / -1;
+    }
+    .incoming-portfolio:not(.is-playing)
+      .project-card:last-child:nth-child(2n + 1)
+      .project-hole {
+      flex-direction: row;
+    }
+    .incoming-portfolio:not(.is-playing)
+      .project-card:last-child:nth-child(2n + 1)
+      .card-image {
+      width: calc(50% - 14px);
+      border-right: 4px solid var(--dark);
+      border-bottom: 0;
+    }
   }
-  .is-playing .project-section { max-width: none; padding: 0; }
-  .is-playing .section-heading { display: none; }
-  .is-playing .range-stage { height: 100svh; overflow: hidden; isolation: isolate; background: var(--pine); }
-  .is-playing .scenery, .is-playing .range-effects { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .is-playing .scenery { z-index: 0; }
-  .is-playing .scenery canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-  .glass-glare { position: absolute; inset: 0; background: linear-gradient(116deg, transparent 0 30%, rgb(204 231 233 / .16) 30% 35%, transparent 35% 38%, rgb(204 231 233 / .1) 38% 40%, transparent 40%); }
-  .golfer { position: absolute; }
-  .is-playing .project-grid { display: block; }
-  .is-playing .project-card { position: absolute; width: var(--hole-size); height: var(--hole-size); left: var(--hole-left); top: var(--hole-top); opacity: 0; z-index: 3; pointer-events: none; }
-  .is-playing .project-card[data-revealed="true"] { pointer-events: auto; }
-  .is-playing .project-hole { display: block; clip-path: var(--hole-clip); }
-  .is-playing .card-image { height: var(--hole-image-height, 42%); aspect-ratio: auto; }
-  .is-playing .card-image :global(.logo) { padding: 13% 22% 4%; }
-  .is-playing .card-image :global(.image-pending) { display: none; }
-  .is-playing .project-copy { display: block; width: var(--hole-copy-width, 68%); margin: auto; padding: 10px 0 0; text-align: center; }
-  .is-playing h3 { font-size: var(--hole-title-size, 16px); margin-bottom: 6px; }
-  .is-playing .project-description { font-size: var(--hole-body-size, 14px); line-height: 1.4; }
-  .is-playing .project-card:focus-within .project-hole { outline: 0; }
-  .is-playing .project-card:focus-within .project-link { background: var(--orange); }
-  .is-playing .view-project, .is-playing .project-stack, .is-playing .project-metric { display: none; }
-  .crack-layer { position: absolute; inset: 0; z-index: 2; }
-  .rim-layer { position: absolute; inset: 0; z-index: 4; }
-  .shard-layer { position: absolute; inset: 0; z-index: 5; }
-  .range-effects :global(canvas) { position: absolute; pointer-events: none; image-rendering: pixelated; }
-  .flying-ball { position: absolute; top: 0; left: 0; width: 168px; height: 168px; margin: -84px 0 0 -84px; transform-origin: center; z-index: 6; }
-  .ball-shadow { position: absolute; top: 0; left: 0; width: 40px; height: 8px; margin: -4px 0 0 -20px; background: var(--dark); z-index: 1; opacity: 0; }
-  .is-playing .stage-toolbar { position: absolute; top: var(--topbar-height); left: 0; right: 0; z-index: 10; display: flex; align-items: center; gap: 24px; min-height: 48px; padding: 8px 28px; background: var(--dark); }
-  .range-title { color: var(--orange); font: 500 14px var(--mono); }
-  .shot-count { margin-left: auto; font: 500 14px var(--mono); min-width: 110px; }
-  .stage-toolbar button { border: 0; background: none; padding: 8px 4px; color: var(--cream); font-size: 12px; }
-  .stage-toolbar button:hover { color: var(--orange); }
-  .is-playing .stage-footer { position: absolute; bottom: 0; left: 0; right: 0; z-index: 10; padding: 8px 28px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; background: var(--dark); font-size: 12px; font-weight: 300; color: var(--muted); }
-  .stage-footer > :last-child { text-align: right; }
-  .shot-navigation { display: flex; gap: 8px; }
-  .shot-navigation button { width: 30px; height: 30px; border: 1px solid var(--rule); background: none; color: var(--cream); font: 500 13px var(--mono); }
-  .shot-navigation button[aria-pressed="true"] { color: var(--dark); border-color: var(--orange); background: var(--orange); }
-  @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) { .start-animation { display: inline-flex; } }
-  @media (max-width: 1050px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 860px) { .hero-inner { padding-bottom: 210px; } .hero-actions { margin-top: 92px; } }
-  @media (max-width: 700px) { h1 { font-size: clamp(28px, 9.4vw, 56px); } .intro-copy { font-size: 16px; } .project-grid { grid-template-columns: 1fr; } .section-heading { align-items: start; flex-direction: column; gap: 10px; } }
-  @media (prefers-reduced-motion: reduce) { .scenery, .range-effects, .stage-toolbar, .stage-footer, .start-animation { display: none !important; } }
+  .is-playing .project-section {
+    max-width: none;
+    padding: 0;
+  }
+  .is-playing .section-heading {
+    display: none;
+  }
+  .is-playing .range-stage {
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--pine);
+  }
+  .is-playing .scenery,
+  .is-playing .range-effects {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .is-playing .scenery {
+    z-index: 0;
+  }
+  .is-playing .scenery canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .glass-glare {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      116deg,
+      transparent 0 30%,
+      rgb(204 231 233 / 0.16) 30% 35%,
+      transparent 35% 38%,
+      rgb(204 231 233 / 0.1) 38% 40%,
+      transparent 40%
+    );
+  }
+  .golfer {
+    position: absolute;
+  }
+  .is-playing .project-grid {
+    display: block;
+  }
+  .is-playing .project-card {
+    position: absolute;
+    width: var(--hole-size);
+    height: var(--hole-size);
+    left: var(--hole-left);
+    top: var(--hole-top);
+    opacity: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .is-playing .project-card[data-revealed="true"] {
+    pointer-events: auto;
+  }
+  .is-playing .project-hole {
+    display: block;
+    clip-path: var(--hole-clip);
+  }
+  .is-playing .card-image {
+    height: var(--hole-image-height, 42%);
+    aspect-ratio: auto;
+  }
+  .is-playing .card-image :global(.logo) {
+    padding: 13% 22% 4%;
+  }
+  .is-playing .card-image :global(.image-pending) {
+    display: none;
+  }
+  .is-playing .project-copy {
+    display: block;
+    width: var(--hole-copy-width, 68%);
+    margin: auto;
+    padding: 10px 0 0;
+    text-align: center;
+  }
+  .is-playing h3 {
+    font-size: var(--hole-title-size, 16px);
+    margin-bottom: 6px;
+  }
+  .is-playing .project-description {
+    font-size: var(--hole-body-size, 14px);
+    line-height: 1.4;
+  }
+  .is-playing .project-card:focus-within .project-hole {
+    outline: 0;
+  }
+  .is-playing .project-card:focus-within .project-link {
+    background: var(--orange);
+  }
+  .is-playing .view-project,
+  .is-playing .project-stack,
+  .is-playing .project-metric {
+    display: none;
+  }
+  .crack-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .rim-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+  }
+  .shard-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+  }
+  .range-effects :global(canvas) {
+    position: absolute;
+    pointer-events: none;
+    image-rendering: pixelated;
+  }
+  .flying-ball {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 168px;
+    height: 168px;
+    margin: -84px 0 0 -84px;
+    transform-origin: center;
+    z-index: 6;
+  }
+  .ball-shadow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 8px;
+    margin: -4px 0 0 -20px;
+    background: var(--dark);
+    z-index: 1;
+    opacity: 0;
+  }
+  .is-playing .stage-toolbar {
+    position: absolute;
+    top: var(--topbar-height);
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    min-height: 48px;
+    padding: 8px 28px;
+    background: var(--dark);
+  }
+  .range-title {
+    color: var(--orange);
+    font: 500 14px var(--mono);
+  }
+  .scroll-cue {
+    color: var(--muted);
+    font: 300 12px/1.4 var(--mono);
+    text-align: center;
+  }
+  .stage-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+  }
+  .shot-count {
+    font: 500 14px var(--mono);
+    white-space: nowrap;
+  }
+  .stage-toolbar button {
+    border: 0;
+    background: none;
+    padding: 8px 4px;
+    color: var(--cream);
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .stage-toolbar button:hover {
+    color: var(--orange);
+  }
+  @media (max-width: 1050px) {
+    .project-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    /* The golfer stands in the space between the words and the buttons. */
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(var(--topbar-height) + clamp(24px, 5vh, 64px));
+      padding-bottom: 32px;
+    }
+    .eyebrow,
+    h1 {
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      margin-top: auto;
+      padding-top: 212px;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 860px) {
+    .hero-actions {
+      margin-bottom: 40px;
+    }
+  }
+  @media (max-width: 700px) {
+    h1 {
+      font-size: clamp(28px, 9.4vw, 56px);
+    }
+    .intro-copy {
+      font-size: 16px;
+    }
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+    .section-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .incoming-portfolio:not(.is-playing) .project-card {
+      transition: none;
+    }
+    .scenery,
+    .range-effects,
+    .stage-toolbar {
+      display: none !important;
+    }
+  }
 </style>

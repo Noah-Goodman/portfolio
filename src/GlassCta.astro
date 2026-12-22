@@ -1,0 +1,142 @@
+---
+import Ball from "./Ball.astro";
+---
+
+<div class="glass cracks" data-cta-cracks aria-hidden="true"></div>
+<button
+  class="glass-cta"
+  type="button"
+  data-start-animation
+  aria-controls="range-stage"
+  disabled
+>
+  <span class="plate" data-cta-plate></span>
+  <span class="words" data-cta-words>Play the Range</span>
+  <span class="stuck" data-cta-stuck>
+    <Ball />
+    <svg class="triangle" viewBox="0 0 7 9" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="var(--dark)" d="M0 0h1v9H0zM1 1h2v7H1zM3 2h1v5H3zM4 3h1v3H4zM5 4h1v1H5z" />
+    </svg>
+  </span>
+</button>
+<div class="glass chips" data-cta-chips aria-hidden="true"></div>
+<div class="glass incoming" aria-hidden="true">
+  <div class="ball" data-cta-ball><Ball /></div>
+</div>
+
+<style>
+  .glass,
+  .glass-cta {
+    display: none;
+  }
+  /* The hero's data-glass goes from "incoming" to "broken" to "open". */
+  .glass {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+  }
+  .glass :global(canvas),
+  .plate :global(canvas) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    image-rendering: pixelated;
+  }
+  :global([data-glass="incoming"]) .incoming,
+  :global([data-glass="broken"]) :is(.cracks, .chips),
+  :global([data-glass="open"]) :is(.cracks, .chips) {
+    visibility: visible;
+  }
+  .ball {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 168px;
+    height: 168px;
+    margin: -84px 0 0 -84px;
+  }
+  .glass-cta {
+    position: absolute;
+    width: 372px;
+    height: 140px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--dark);
+    font: 500 22px/1.25 var(--mono);
+    transform-origin: left center;
+    opacity: 0;
+    pointer-events: none;
+  }
+  :global([data-glass="broken"]) .glass-cta,
+  :global([data-glass="open"]) .glass-cta {
+    opacity: 1;
+  }
+  :global([data-glass="open"]) .glass-cta {
+    pointer-events: auto;
+  }
+  .plate {
+    position: absolute;
+    inset: 0;
+  }
+  .words {
+    position: absolute;
+    top: 50%;
+    left: 148px;
+    white-space: nowrap;
+    transform: translateY(-50%);
+  }
+  .stuck {
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 126px;
+    height: 126px;
+  }
+  .triangle {
+    position: absolute;
+    top: 31%;
+    left: 43%;
+    width: 27%;
+  }
+  .glass-cta:hover .stuck,
+  .glass-cta:focus-visible:not([data-quiet-focus]) .stuck {
+    animation: rattle 0.32s steps(1) 2;
+  }
+  .glass-cta:hover .words {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .glass-cta:focus-visible {
+    outline: 3px solid var(--cream);
+    outline-offset: 0;
+  }
+  /* Focus that returned here after Escape, rather than by tabbing to the button. */
+  .glass-cta[data-quiet-focus]:focus-visible {
+    outline: 0;
+  }
+  @keyframes rattle {
+    0% {
+      translate: 4px 0;
+    }
+    25% {
+      translate: -4px 4px;
+    }
+    50% {
+      translate: 4px -4px;
+    }
+    75% {
+      translate: 0 0;
+    }
+  }
+  /* The same screens that can play the range. Everywhere else the glass stays whole. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .glass,
+    .glass-cta {
+      display: block;
+    }
+  }
+</style>

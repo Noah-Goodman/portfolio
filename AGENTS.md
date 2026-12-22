@@ -53,7 +53,7 @@ Visual direction: 8-bit pixel art with a golf theme. It is not a reference to a 
 
 ### Non-negotiables
 
-- **Recruiters come first.** A sticky top bar with Resume (PDF), GitHub, LinkedIn, and Email is always visible. The
+- **Recruiters come first.** A sticky top bar with Resume, GitHub, LinkedIn, and Contact is always visible. The
   animation must never be the only way to reach content.
 - **Content lives under the glass.** Project cards are real text in the DOM, not canvas or SVG text. The glass, ball,
   golfer, and shards form a decorative overlay marked `aria-hidden="true"`, with `pointer-events: none` once shattered.

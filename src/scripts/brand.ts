@@ -1,4 +1,4 @@
-/** While the page's large name is scrolled out of view, the navbar name grows in the middle and the play button shows. */
+/** While the page's main heading is scrolled out of view, the navbar name grows in the middle and the play button shows. */
 export function setupBrand(topbar: HTMLElement, title: HTMLElement) {
   const brand = topbar.querySelector<HTMLElement>(".brand")!;
   const links = topbar.querySelector<HTMLElement>(".links")!;

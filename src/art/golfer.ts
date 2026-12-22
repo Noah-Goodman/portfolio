@@ -1,89 +1,149 @@
 import { GOLFER } from "./golfer-size";
 import { PixelGrid, type Cell } from "./pixels";
 
+/** Where the golfer looks: down at the ball, out at the viewer, or up at the shot. */
+type Look = "down" | "out" | "up" | "left" | "right";
+
 type Pose = {
+  look: Look;
   hands: Cell;
   club: Cell;
+  /** How far the chest has turned: address, wound up away from the viewer, or through to the viewer. */
+  chest: "side" | "back" | "through";
   hips?: Cell;
   shoulders?: Cell;
-  backFoot?: Cell;
-  backKnee?: Cell;
-  frontKnee?: Cell;
-  /** The club passes behind the head and body. */
-  clubBehind?: boolean;
+  heel?: boolean;
+  /** Arms and club pass behind the head and body. */
+  behind?: boolean;
+  /** The club points at the viewer, so its head looks bigger. */
+  near?: boolean;
 };
 
-// Joint positions on the sprite grid. The golfer faces the viewer and swings left to right.
+// The golfer is right-handed and the target is the viewer: left foot nearest, chest toward the left edge.
 const poses: Pose[] = [
-  { hands: [31, 32], club: [33, 48] }, // Address
-  { hands: [21, 28], club: [7, 33], shoulders: [29, 20] }, // Takeaway
-  { hands: [17, 13], club: [38, 5], shoulders: [28, 19], frontKnee: [33, 41], clubBehind: true }, // Top
-  { hands: [20, 26], club: [6, 15], hips: [32, 32] }, // Downswing
-  { hands: [32, 31], club: [35, 48], hips: [32, 32], backKnee: [28, 41] }, // Impact
-  { hands: [44, 26], club: [58, 20], hips: [33, 32], backKnee: [29, 41], backFoot: [26, 48] }, // Release
-  { hands: [43, 13], club: [20, 8], hips: [33, 31], shoulders: [32, 19], backKnee: [30, 41], backFoot: [27, 47], clubBehind: true }, // Finish
+  { look: "out", chest: "side", hands: [25, 31], club: [18, 47] }, // 0 Address, looking at the target
+  { look: "down", chest: "side", hands: [25, 31], club: [18, 47] }, // 1 Address, looking at the ball
+  { look: "down", chest: "side", hands: [26, 29], club: [22, 41] }, // 2 Takeaway
+  { look: "down", chest: "back", hands: [27, 24], club: [44, 9] }, // 3 Halfway back
+  { look: "down", chest: "back", hands: [40, 11], club: [49, 14], behind: true }, // 4 Top
+  { look: "down", chest: "back", hands: [30, 25], club: [46, 14] }, // 5 Downswing
+  { look: "down", chest: "side", hands: [26, 31], club: [18, 47], hips: [34, 32], heel: true }, // 6 Impact
+  { look: "out", chest: "through", hands: [27, 27], club: [22, 36], heel: true, near: true }, // 7 Release
+  { look: "up", chest: "through", hands: [43, 14], club: [20, 9], heel: true, behind: true }, // 8 Finish, watching the ball climb
+  { look: "left", chest: "through", hands: [43, 14], club: [20, 9], heel: true, behind: true }, // 9 Finish, ball lands to the left
+  { look: "right", chest: "through", hands: [43, 14], club: [20, 9], heel: true, behind: true }, // 10 Finish, ball lands to the right
 ];
 
+function drawHead(grid: PixelGrid, [x, y]: Cell, look: Look) {
+  if (look === "down") {
+    // Side of the face, tipped toward the ball.
+    grid.ellipse(x, y, 4.4, 4.4, "var(--skin)");
+    grid.rect(x - 5, y + 1, 2, 2, "var(--skin)");
+    grid.rect(x - 4, y - 5, 9, 4, "var(--cream)");
+    grid.rect(x - 3, y - 6, 7, 1, "var(--cream)");
+    grid.rect(x + 2, y - 1, 3, 3, "#5b3a26");
+    grid.rect(x - 8, y - 2, 9, 1, "var(--orange)");
+    grid.set(x - 3, y + 1, "var(--dark)");
+    return;
+  }
+  const up = look === "up" ? -1 : 0;
+  const side = look === "left" ? -1 : look === "right" ? 1 : 0;
+  grid.ellipse(x, y, 4.4, 4.4, "var(--skin)");
+  grid.rect(x - 4, y - 5 + up, 9, up ? 3 : 4, "var(--cream)");
+  grid.rect(x - 3, y - 6 + up, 7, 1, "var(--cream)");
+  grid.rect(x - 4 + side, y - 2 + up * 2, 9, 1, "var(--orange)");
+  if (!up) grid.rect(x - 3 + side, y - 1, 7, 1, "#c98d64");
+  grid.set(x - 2 + side, y + 1 + up, "var(--dark)");
+  grid.set(x + 2 + side, y + 1 + up, "var(--dark)");
+  if (up) grid.rect(x - 1, y + 2, 2, 1, "#96391a");
+}
+
 function drawPose(pose: Pose) {
+  const through = pose.chest === "through";
+  const [hx, hy] = pose.hips ?? (through ? [34, 32] : [35, 32]);
+  const [sx, sy] = pose.shoulders ?? (through ? [34, 20] : pose.chest === "back" ? [31, 20] : [30, 20]);
+  // The near foot is the golfer's left. Its lower position on the sprite puts it closer to the viewer.
+  const nearFoot: Cell = [33, 48];
+  const farFoot: Cell = [33, 45];
+  const nearKnee: Cell = [through ? 33 : 32, 41];
+  const farKnee: Cell = pose.heel ? [36, 40] : [31, 39];
+  const spread = through ? 2 : 0;
+
   const grid = new PixelGrid(GOLFER.width, GOLFER.height);
-  const [hx, hy] = pose.hips ?? [30, 32];
-  const [sx, sy] = pose.shoulders ?? [30, 20];
-  const backFoot = pose.backFoot ?? [23, 48];
-  const backKnee = pose.backKnee ?? [25, 41];
-  const frontKnee = pose.frontKnee ?? [35, 41];
-  const frontFoot: Cell = [37, 48];
+  /** Outlines a layer and adds it over, or under, what is already drawn. */
+  const paste = (layer: PixelGrid, under = false) => {
+    layer.outline("var(--dark)");
+    layer.cells.forEach((color, index) => { if (color && !(under && grid.cells[index])) grid.cells[index] = color; });
+  };
+  const leg = (hip: Cell, knee: Cell, foot: Cell, far: boolean) => {
+    const layer = new PixelGrid(GOLFER.width, GOLFER.height);
+    const color = far ? "#d9cda6" : "var(--cream)";
+    const lifted = far && pose.heel;
+    const ankle: Cell = lifted ? [foot[0] + 3, foot[1] - 2] : foot;
+    layer.line(hip, knee, 5, color);
+    layer.line(knee, ankle, 4, color);
+    if (lifted) {
+      layer.rect(ankle[0] - 2, ankle[1], 4, 2, "var(--dark)");
+      layer.rect(ankle[0] - 3, ankle[1] + 2, 3, 1, "var(--dark)");
+    } else layer.rect(foot[0] - 5, foot[1], 8, 3, "var(--dark)");
+    paste(layer);
+  };
+  leg([hx - spread, hy + 1], farKnee, farFoot, true);
+  leg([hx + spread, hy + 1], nearKnee, nearFoot, false);
 
-  // Trousers and shoes
-  grid.line([hx - 3, hy + 1], backKnee, 5, "var(--cream)");
-  grid.line(backKnee, backFoot, 4, "var(--cream)");
-  grid.line([hx + 3, hy + 1], frontKnee, 5, "var(--cream)");
-  grid.line(frontKnee, frontFoot, 4, "var(--cream)");
-  grid.line([hx + 1, hy + 4], [frontKnee[0] - 2, frontKnee[1]], 1, "var(--muted)");
-  grid.rect(backFoot[0] - 4, backFoot[1], 7, 2, "var(--dark)");
-  grid.rect(frontFoot[0] - 2, frontFoot[1], 7, 2, "var(--dark)");
-
-  // Shirt and belt
+  // Shirt and belt.
+  const body = new PixelGrid(GOLFER.width, GOLFER.height);
+  const wide = through ? 6.6 : pose.chest === "back" ? 5.6 : 4.8;
   for (let y = sy - 2; y <= hy; y++) {
     const t = (y - sy + 2) / (hy - sy + 2);
-    const center = sx + (hx - sx) * t;
-    const half = 7 - 1.6 * Math.min(1, t * 1.4) - (y === sy - 2 ? 2 : 0);
-    grid.rect(Math.round(center - half), y, Math.round(half * 2), 1, "var(--orange)");
-    grid.rect(Math.round(center - half), y, 2, 1, "#cf6233");
+    // A bent spine curves forward from the belt to the neck.
+    const center = sx + (hx - sx) * t ** (through ? 1 : 1.25);
+    const half = wide - (wide - 4.6) * Math.min(1, t * 1.3) - (y === sy - 2 ? 1.6 : 0);
+    const left = Math.round(center - half), width = Math.round(half * 2);
+    body.rect(left, y, width, 1, "var(--orange)");
+    // The side away from the sun is darker.
+    if (through) body.rect(left, y, 2, 1, "#cf6233");
+    else body.rect(left + width - 2, y, 2, 1, "#cf6233");
   }
-  grid.rect(hx - 5, hy, 10, 2, "var(--rust)");
+  body.rect(hx - 5, hy, 10, 2, "var(--rust)");
+  if (through) { body.set(sx - 1, sy - 1, "var(--cream)"); body.set(sx, sy, "var(--cream)"); body.set(sx + 1, sy - 1, "var(--cream)"); }
+  paste(body);
 
-  // Head and cap
-  grid.rect(sx - 2, sy - 5, 4, 4, "var(--skin)");
-  grid.ellipse(sx, sy - 9, 4.4, 4.4, "var(--skin)");
-  grid.rect(sx - 4, sy - 14, 9, 4, "var(--cream)");
-  grid.rect(sx - 3, sy - 15, 7, 1, "var(--cream)");
-  grid.rect(sx - 4, sy - 11, 11, 1, "var(--orange)");
-  grid.set(sx, sy - 8, "var(--dark)");
-  grid.set(sx + 3, sy - 8, "var(--dark)");
-
-  grid.outline("var(--dark)");
-  const drawClub = (layer: PixelGrid) => {
-    layer.line(pose.hands, pose.club, 1, "var(--muted)");
-    layer.rect(pose.club[0] - 1, pose.club[1] - 1, 4, 3, "var(--cream)");
+  // Arms and club. The near arm is the golfer's left.
+  const nearShoulder: Cell = through ? [sx + 5, sy] : [sx + 1, sy + 1];
+  const farShoulder: Cell = through ? [sx - 6, sy] : [sx - 2, sy + 1];
+  const arm = (layer: PixelGrid, from: Cell) => {
+    const elbow: Cell = [from[0] + (pose.hands[0] - from[0]) * .5, from[1] + (pose.hands[1] - from[1]) * .5];
+    layer.line(from, pose.hands, 3, "var(--orange)");
+    layer.line(elbow, pose.hands, 3, "var(--skin)");
   };
-  if (pose.clubBehind) {
-    const back = new PixelGrid(GOLFER.width, GOLFER.height);
-    drawClub(back);
-    back.outline("var(--dark)");
-    back.cells.forEach((color, index) => { grid.cells[index] ??= color; });
-  }
+  const club = new PixelGrid(GOLFER.width, GOLFER.height);
+  club.line(pose.hands, pose.club, 1, "var(--muted)");
+  if (pose.near) club.rect(pose.club[0] - 3, pose.club[1] - 2, 6, 5, "var(--cream)");
+  else club.rect(pose.club[0] - 2, pose.club[1] - 1, 4, 3, "var(--cream)");
+  const far = new PixelGrid(GOLFER.width, GOLFER.height);
+  arm(far, farShoulder);
+  const near = new PixelGrid(GOLFER.width, GOLFER.height);
+  arm(near, nearShoulder);
+  near.rect(pose.hands[0] - 1, pose.hands[1] - 1, 4, 4, "var(--cream)");
 
-  // The club and arms sit on their own layer so they keep an outline over the shirt.
-  const front = new PixelGrid(GOLFER.width, GOLFER.height);
-  if (!pose.clubBehind) drawClub(front);
-  front.line([sx - 6, sy], pose.hands, 3, "var(--orange)");
-  front.line([sx + 5, sy], pose.hands, 3, "var(--orange)");
-  const elbow = ([ax, ay]: Cell): Cell => [ax + (pose.hands[0] - ax) * .5, ay + (pose.hands[1] - ay) * .5];
-  front.line(elbow([sx - 6, sy]), pose.hands, 3, "var(--skin)");
-  front.line(elbow([sx + 5, sy]), pose.hands, 3, "var(--skin)");
-  front.rect(pose.hands[0] - 1, pose.hands[1] - 1, 4, 4, "var(--cream)");
-  front.outline("var(--dark)");
-  front.cells.forEach((color, index) => { if (color) grid.cells[index] = color; });
+  // Neck and head.
+  const head = new PixelGrid(GOLFER.width, GOLFER.height);
+  const headX = through ? sx : sx - 2;
+  head.rect(headX - 1, sy - 5, 4, 4, "var(--skin)");
+  drawHead(head, [headX, sy - 9], pose.look);
+
+  if (pose.behind) {
+    paste(head);
+    paste(far, !through);
+    paste(near);
+    paste(club, true);
+  } else {
+    paste(far);
+    paste(club);
+    paste(near);
+    paste(head);
+  }
   return grid.paths();
 }
 

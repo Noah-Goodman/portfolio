@@ -6,13 +6,15 @@ const home = Astro.url.pathname === "/";
 const external = (href: string) => href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
-{home && <button class="play-range" type="button" data-play-range>Play the Range</button>}
+{home
+  ? <button class="play-range pixel-pill orange short" type="button" data-play-range>Play the Range</button>
+  : <a class="play-range pixel-pill orange short" href="/#play">Play the Range</a>}
 <a class="brand" href={home ? "#top" : "/"} data-static-link aria-label={home ? "Noah Goodman, back to top" : "Noah Goodman, home"}>
   NOAH GOODMAN
 </a>
 <nav class="links" aria-label="Main navigation">
-  <a href={home ? "#projects" : "/#projects"} data-static-link>Projects</a>
-  {profileLinks.map(({ label, href }) => href ? <a href={href} {...external(href)}>{label}</a>
+  <a class="pixel-pill green short" href={home ? "#projects" : "/#projects"} data-static-link>Projects</a>
+  {profileLinks.map(({ label, href }) => href ? <a class="pixel-pill green short" href={href} {...external(href)}>{label}</a>
     : <span class="pending-link" aria-disabled="true" title={`${label} link coming soon`}>{label}<span class="sr-only"> — link coming soon</span></span>)}
 </nav>
 <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu"><span></span></button>
@@ -31,7 +33,7 @@ const external = (href: string) => href.startsWith("http") ? { target: "_blank",
   import { setupBrand } from "./scripts/brand";
   import { setupMenu } from "./scripts/menu";
 
-  const title = document.getElementById("intro-title");
+  const title = document.querySelector<HTMLElement>("#main h1");
   if (title) setupBrand(document.querySelector<HTMLElement>("[data-topbar]")!, title);
   setupMenu(document.querySelector<HTMLButtonElement>("[data-menu-toggle]")!, document.querySelector<HTMLDialogElement>("[data-menu]")!);
 </script>
@@ -39,15 +41,19 @@ const external = (href: string) => href.startsWith("http") ? { target: "_blank",
 <style>
   .brand { display: inline-flex; align-items: center; min-height: 32px; font: 9px var(--pixel); text-decoration: none; --brand-grow: 2; transform-origin: left center; transition: transform .3s ease-in-out; }
   :global([data-past-name]) .brand { transform: translateX(var(--brand-slide, 0px)) scale(var(--brand-grow)); }
-  .play-range { display: none; position: absolute; left: clamp(16px, 4vw, 64px); min-height: 38px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--orange); color: var(--dark); font: 500 14px var(--mono); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity .3s ease-in-out, visibility .3s, background-color .15s; }
-  .play-range:hover { background: var(--cream); }
+  .play-range { display: none; position: absolute; left: calc(clamp(16px, 4vw, 64px) + 4px); opacity: 0; visibility: hidden; transition: opacity .3s ease-in-out, visibility .3s; }
+  .play-range.pixel-pill:focus-visible { outline-offset: 6px; }
   :global([data-past-name]) .play-range { opacity: 1; visibility: visible; }
   :global(body:has(.is-playing)) .play-range { opacity: 0; visibility: hidden; }
-  .links { display: flex; align-items: center; gap: clamp(0px, .6vw, 8px); margin-right: -12px; }
-  .links a, .pending-link { padding: 10px 12px; font-size: 14px; font-weight: 500; text-decoration: none; }
-  .links a { border-radius: 8px; transition: background-color .15s; }
-  .links a:hover { background: rgb(20 45 39 / .12); }
-  .pending-link { opacity: .7; }
+  /* The pill outlines reach 4px past each link, so this leaves 4px between two pills. */
+  .links { display: flex; align-items: center; gap: 12px; margin-right: 4px; }
+  .pending-link { padding: 0 16px; font-size: 14px; font-weight: 500; opacity: .7; }
+  /* A link's pill only shows on hover. */
+  .links .pixel-pill { color: inherit; transition: color .15s; }
+  .links .pixel-pill::before, .links .pixel-pill::after { opacity: 0; filter: none; transition: opacity .15s; }
+  .links .pixel-pill:hover { color: #fff; }
+  .links .pixel-pill:hover::before, .links .pixel-pill:hover::after { opacity: 1; }
+  .links .pixel-pill:focus-visible { outline: 2px solid var(--dark); outline-offset: 6px; }
   .menu-toggle { display: none; place-items: center; width: 44px; height: 44px; margin-right: -10px; padding: 0; border: 0; border-radius: 8px; background: none; color: inherit; transition: background-color .15s; }
   .menu-toggle:hover { background: rgb(20 45 39 / .12); }
   .menu-toggle span { width: 24px; height: 3px; background: currentColor; box-shadow: 0 -7px, 0 7px; }
@@ -70,6 +76,6 @@ const external = (href: string) => href.startsWith("http") ? { target: "_blank",
   :global(html:has(.menu[open])) { overflow: hidden; }
 
   /* The same screens that can play the range from the opening view. */
-  @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) { .play-range { display: block; } }
+  @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) { .play-range { display: inline-flex; align-items: center; } }
   @media (prefers-reduced-motion: reduce) { .brand, .menu, .menu::backdrop { transition: none; } }
 </style>

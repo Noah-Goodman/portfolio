@@ -12,6 +12,8 @@ const projects = defineCollection({
   schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
+    // Decides the page address: /experience/[file name] or /projects/[file name].
+    kind: z.enum(["experience", "project"]).default("project"),
     order: z.number().int().positive(),
     placeholder: z.boolean().default(false),
     image: image().optional(),

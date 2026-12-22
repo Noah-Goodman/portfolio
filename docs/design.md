@@ -8,7 +8,11 @@ directly below it. The first version of that redesign is built and waiting for N
 These come from `AGENTS.md`:
 
 - The animation is never the only way to reach content.
-- Resume, GitHub, LinkedIn and Email stay visible in the top bar.
+- Resume, GitHub, LinkedIn and Contact stay visible in the top bar. Contact opens an email to Noah. All five links
+  are plain text until hovered, then show a green 8-bit pill with a black outline and white text. The pills would sit 4px
+  apart if they all showed. The See Projects, Resume and "Play the Range" buttons are always 8-bit pills with a dark green outline. Flat
+  color bands go from lighter at the top to darker at the bottom. The line between two bands steps down one pixel after 17%
+  of the button's width for the bottom line, 34% for the next one up, and so on. The buttons brighten on hover.
 - Project content is real text that keyboards and screen readers can reach.
 - Visitors who prefer reduced motion get a plain project list.
 - Noah's name uses the pixel font (Press Start 2P). All other text uses DM Mono. Noah chose both. Its weight shows what the text is: medium (500) for names, headings, labels,
@@ -17,27 +21,48 @@ These come from `AGENTS.md`:
 
 ## How it looks now
 
-- **Opening view:** a sunset driving range fills the screen, with Noah's name in the sky and a large golfer on the tee. The
-  golfer swings once when the page loads. This works on desktop and mobile.
+- **Opening view:** a sunset driving range fills the screen, with Noah's name in the sky and a small golfer on a hill at the
+  far end. The golfer swings once when the page loads.
+- **Golfer:** right-handed and hitting out through the glass, so his left foot is closest to the viewer and his chest faces
+  the left edge of the screen. His head turns to follow the ball. He holds his finish, looking at the ball, until the next
+  swing. Yards count from him, so the 200 sign is closer to the viewer than the 150 sign.
+- **Small screens:** at 860px wide and below, the name comes first, then the golfer on the hill, then the buttons on the
+  grass. The far flag and the 150 sign stand on the mowed path. The 150 sign is to the 200 sign as the 150 flag is to the
+  200 flag. Short phones have room for only the far flag and the 150 sign.
+- **Play the Range button:** on desktop, the opening shot launches 10° left of straight up and leaves the screen. It comes
+  back in from the top middle, hits the glass 100 ms later and stays stuck beside the other buttons. The cracks start only
+  once the ball has landed. The ball and the piece of glass next to it are the button. Clicking it knocks the ball through,
+  which reveals a dark (#142d27) hole in the page behind it, and starts the range. Only the ball has a hole behind it: the
+  normal scene shows under the piece of glass. The button shrinks in narrower windows, and the flags and signs move so it doesn't cover them. Phones and visitors who
+  prefer reduced motion don't get the break, because the range doesn't play there.
 - **Top bar:** frosted glass, like the navbar on Noah's Ark Studios site: 60% cream over a 24px blur, with a soft shadow
   once the page scrolls. The page starts underneath it, so the scene shows through.
-  Once the large name in the opening view scrolls out of sight, the name in the bar slides to the middle and doubles in
-  size over 300 ms, while a rounded "Play the Range" button fades in on the left. Scrolling back up reverses it.
+  On every page, once the main heading scrolls out of sight, the name in the bar slides to the middle and doubles in
+  size over 300 ms, while a "Play the Range" button fades in on the left. Scrolling back up reverses it. On the
+  home page the button starts the range; on other pages it opens the home page and starts the range there.
   Below 1024px wide, the links collapse into a hamburger button that slides in a dark green panel with an icon beside each
   link, based on [this Dribbble shot](https://dribbble.com/shots/23033322-Hamburger-Menu).
 - **Project cards:** the top half shows a preview image of the project or the job's logo. Until an image is added, it shows
-  a "coming soon" picture. Clicking anywhere on a card opens that project's page.
-- **Project pages:** every project has a page at `/projects/[project name]` with its image, write-up, role, dates, result,
-  stack and links.
+  a "coming soon" picture. Clicking anywhere on a card opens that entry's page.
+  Cards have 8px rounded corners and grow to 1.05 times their size on hover.
+- **Experience and project pages:** each job has a page at `/experience/[name]` and each project has one at
+  `/projects/[name]`. Both use the same format: image, write-up, role, dates, result, stack and links. Until Noah writes
+  more, the write-up is the entry's resume bullet points.
 - **Personal Projects:** one card and one glass break stand for all of Noah's smaller projects, which don't each need a
   full tile. Its page lists them all.
-- **Shot animation:** "Play the range" uses the same scene and golfer. The broken openings sit on both sides so the golfer
+- **Resume page:** `/resume` has a beige background and black text. Contact, education and skills sit in a left sidebar,
+  with experience and projects on the right. At 960px wide and below it becomes one column with skills last. The content
+  is in `src/data/resume.ts`. Each experience and project header links to its page, with an icon on the right. The bullet
+  points show below the headers on wide screens and are hidden at 960px and below. They are in both `src/data/resume.ts`
+  and the Markdown files in `src/content/projects/`, so a wording change goes in both.
+- **Shot animation:** "Play the range" uses the same scene and golfer. The ball flies behind glass that is already broken. The broken openings sit on both sides so the golfer
   stays visible. Clicking an opening goes to that project's page. Older cracks fade so the text is easier to read.
+  One dark green bar at the top holds the scroll hint, the shot count and the "Esc to exit" button. There is no bottom bar.
 - **Reduced motion:** the golfer stands still and the animation button is hidden.
 
 ## What still needs work
 
 - All entries need an image: a wide screenshot or a logo.
 - Project descriptions in the animation must be short. About 90 characters fit in the openings.
-- Work experience and projects look the same. The site doesn't yet record which entries are which.
+- Work experience and projects look the same on the home page, apart from the "View experience" and "View project" labels.
 - There is no preview image for when the link is shared. It needs the final web address.

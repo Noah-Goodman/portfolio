@@ -1,8 +1,8 @@
 ---
 import Layout from "../Layout.astro";
-import { getCollection } from "astro:content";
 import IncomingRange from "../IncomingRange.astro";
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+import { getEntries } from "../data/entries";
+const projects = await getEntries();
 ---
 
 <Layout title="Noah Goodman | Software Engineer">

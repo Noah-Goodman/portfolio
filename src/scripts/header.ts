@@ -12,7 +12,7 @@ export function setupHeader(header: HTMLElement) {
     const key = `${width}x${height}x${horizon}`;
     if (key === painted) return;
     painted = key;
-    paintScene(canvas, width, height, { horizon, teeX: width * (width > 860 ? .72 : .5), teeY: height, tee: false });
+    paintScene(canvas, width, height, { horizon, teeX: width * (width > 860 ? .72 : .5) });
   };
   new ResizeObserver(layout).observe(header);
   document.fonts.ready.then(layout);

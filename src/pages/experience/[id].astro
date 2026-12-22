@@ -1,0 +1,8 @@
+---
+import ProjectPage from "../../ProjectPage.astro";
+import { getEntryPages } from "../../data/entries";
+
+export const getStaticPaths = () => getEntryPages("experience");
+---
+
+<ProjectPage {...Astro.props} />

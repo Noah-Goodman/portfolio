@@ -1,15 +1,24 @@
 # Status
 
-Last updated: December 21, 2026.
+Last updated: December 22, 2026.
 
 ## Built
 
-- Opening view: the 8-bit range with name, short introduction and a golfer who swings once.
-- Project cards and glass openings that link to a page for each project at `/projects/[project name]`.
+- Opening view: the 8-bit range with name, short introduction and a golfer on a hill who swings once and holds his finish.
+- Small-screen opening view with the buttons below the golfer.
+- On desktop, the opening shot sticks in the glass and becomes the "Play the Range" button.
+- Project cards and glass openings that link to a page for each entry: `/experience/[name]` for jobs and `/projects/[name]` for
+  projects.
+- Resume page at `/resume`, with its content in `src/data/resume.ts`. The page leaves the phone number off.
+- Resume headers that link to each entry's page. The bullet points are hidden at 960px and below.
+- Role, dates, stack and resume bullet points on the experience and project pages. The bullet points are in both
+  `src/data/resume.ts` and `src/content/projects/`, so a wording change goes in both.
 - Support for a preview image or logo on each project.
 - Project list generated from `src/content/projects/`.
 - One "Personal Projects" entry whose page will list Noah's smaller projects.
-- Working Resume, GitHub, LinkedIn and Email links in the top bar.
+- Working Resume, GitHub, LinkedIn and Contact links in the top bar.
+- Top bar name that grows and moves to the middle on every page once the main heading scrolls past, with a "Play the
+  Range" button. On other pages the button opens the home page and starts the range.
 - Optional desktop animation with one shot for each entry. Scrolling back rewinds it.
 - Plain project list on mobile and for reduced motion.
 
@@ -20,10 +29,9 @@ Last updated: December 21, 2026.
 - [ ] Write a description for each project: Soundscape, Saikawa Lab, Pinned Social, SOFSET, EarlyBird, Trny. All six are
       placeholders. Noah will come back with descriptions, content and feedback on the look.
 - [ ] Add a preview image or logo for each project.
-- [ ] Write the about page for each project.
-- [ ] Add each project's role, dates, stack, links and one verified result.
+- [ ] Write a fuller about page for each project. The pages show the resume bullet points for now.
+- [ ] Add each project's links and one verified result, and the role for Trny and EarlyBird.
 - [ ] Fill in the list of smaller projects in `src/content/projects/personal-projects.md`.
-- [ ] Before launch, decide whether the public resume PDF should show a phone number.
 - [ ] Write the skills and about sections.
 
 ### Design

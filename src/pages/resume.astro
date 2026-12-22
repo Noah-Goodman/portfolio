@@ -1,0 +1,113 @@
+---
+import Layout from "../Layout.astro";
+import { contact, education, experience, projects, skills } from "../data/resume";
+
+const sections = [
+  { name: "Experience", path: "/experience", entries: experience },
+  { name: "Projects", path: "/projects", entries: projects },
+];
+---
+
+<Layout title="Resume | Noah Goodman" description="Resume of Noah Goodman, a Computer Science student at Emory University.">
+  <div class="resume">
+    <div class="page">
+      <aside>
+        <h1>Resume</h1>
+        <section>
+          <h2>Contact</h2>
+          <ul class="contact">
+            {contact.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <h3>{education.school}</h3>
+          <p>{education.degree}</p>
+          <p>{education.minor}</p>
+          <p class="muted">{education.dates}</p>
+          <p class="muted">{education.gpa}</p>
+          <p class="muted">{education.place}</p>
+        </section>
+        <section class="skills">
+          <h2>Technical Skills</h2>
+          {skills.map(({ group, items }) => (
+            <div class="group">
+              <h3>{group}</h3>
+              <p>{items.join(", ")}</p>
+            </div>
+          ))}
+        </section>
+      </aside>
+      <div class="main">
+        {sections.map(({ name, path, entries }) => (
+          <section>
+            <h2>{name}</h2>
+            {entries.map(({ id, title, detail, place, dates, points }) => (
+              <article>
+                <div class="entry-header">
+                  <h3><a href={`${path}/${id}`}>{title}</a></h3>
+                  <p>{place ? `${detail}, ${place}` : detail}</p>
+                  <p class="muted dates">{dates}</p>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                </div>
+                <ul class="points">
+                  {points.map((point) => <li>{point}</li>)}
+                </ul>
+              </article>
+            ))}
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .resume { min-height: 100svh; padding: calc(var(--topbar-height) + 56px) clamp(20px, 5vw, 64px) 96px; background: var(--cream); color: #111; font-size: 15px; line-height: 1.65; }
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  h1 { font-size: 40px; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+  h3 { font-size: 17px; font-weight: 500; line-height: 1.45; }
+  a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  a:hover { color: var(--rust); }
+  .points { display: grid; gap: 8px; margin-top: 12px; }
+  .points li { position: relative; padding-left: 20px; }
+  .points li::before { content: "•"; position: absolute; left: 2px; color: var(--rust); }
+  .muted { color: #55564a; }
+  .page { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; max-width: 1140px; margin: 0 auto; }
+  h2 { margin-bottom: 16px; color: var(--rust); font-size: 18px; font-weight: 500; }
+  aside { font-size: 14px; }
+  aside section { margin-top: 36px; }
+  aside h3 { font-size: 15px; }
+  .contact { display: grid; gap: 6px; }
+  .group + .group { margin-top: 16px; }
+  .main { padding-left: 56px; border-left: 1px solid #cfc6a4; }
+  .main h2 { margin-bottom: 6px; }
+  .main section + section { margin-top: 56px; }
+  article + article { margin-top: 26px; }
+  .dates { font-size: 14px; }
+  /* The whole header is the link to the entry's page. */
+  .entry-header { position: relative; margin: 0 -12px; padding: 10px 52px 10px 12px; border-radius: 8px; transition: background-color .15s; }
+  .entry-header:hover { background: rgb(20 45 39 / .08); }
+  .entry-header a { color: inherit; text-decoration: none; }
+  .entry-header a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+  .entry-header a:focus-visible { outline: 0; }
+  .entry-header a:focus-visible::after { outline: 2px solid var(--rust); }
+  .entry-header svg { position: absolute; top: 50%; right: 14px; margin-top: -10px; color: var(--rust); pointer-events: none; }
+  /* One column on small screens, with skills after the work so experience comes sooner. */
+  @media (max-width: 960px) {
+    .page { display: flex; flex-direction: column; gap: 0; max-width: 640px; }
+    aside { display: contents; }
+    aside section { font-size: 15px; }
+    .main { margin-top: 40px; padding: 40px 0 0; border-top: 1px solid #cfc6a4; border-left: 0; }
+    .skills { order: 1; margin-top: 48px; padding-top: 40px; border-top: 1px solid #cfc6a4; }
+    .contact { gap: 12px; }
+  }
+  /* Small screens show only the headers, as rows. The bullet points are on each entry's page, and still print. */
+  @media screen and (max-width: 960px) {
+    .main .points { display: none; }
+    article + article { margin-top: 0; border-top: 1px solid #cfc6a4; }
+    .entry-header { padding-top: 16px; padding-bottom: 16px; }
+  }
+  @media (max-width: 480px) { .resume { padding-top: calc(var(--topbar-height) + 32px); padding-bottom: 64px; } h1 { font-size: 34px; } }
+</style>
