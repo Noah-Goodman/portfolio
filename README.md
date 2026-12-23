@@ -19,7 +19,7 @@ npm run preview
 
 ## Projects and experience
 
-Entries live in `src/content/projects/*.md`. They are ordered by `order`; the shot count comes from the collection. The entries have their resume bullet points but still need descriptions and images.
+Entries live in `src/content/projects/*.md`. They are ordered by `order`; the shot count comes from the collection. The entries have their resume bullet points but still need descriptions, and most need images.
 
 ```yaml
 ---
@@ -31,6 +31,7 @@ placeholder: false
 image: ./images/project-name.png
 imageAlt: What the image shows
 imageFit: preview
+imageBackground: "#000"
 role: Your role
 dates: Fall 2026
 stack: [Astro, TypeScript]
@@ -47,9 +48,9 @@ The full write-up goes here, in Markdown.
 
 Each entry gets its own page. `kind: experience` puts it at `/experience/[file name]`; `kind: project`, the default, puts it at `/projects/[file name]`. The Markdown below the settings is the page's write-up. Only `title`, `description` and `order` are required; anything left out is hidden or marked as coming soon.
 
-Put images in `src/content/projects/images/`. Use `imageFit: preview` for screenshots, which fill the frame, and `imageFit: logo` for logos, which are shown whole on a light background. Wide images (16:9) work best for previews.
+Put images in `src/content/projects/images/`. Use `imageFit: preview` for screenshots, which fill the frame, and `imageFit: logo` for logos, which are shown whole on a light background. `imageBackground` sets a different color behind a logo. The home page cards are square with text over the lower half, and the project pages are 16:9. Both keep the top of a preview, so put what matters near the top middle.
 
-The animated opening shows the image, title and description, and clicking it opens the project's page. The cards also show the stack and metric. Links appear on the project's page. Keep animated descriptions short enough to fit inside the circular opening.
+The home page cards show the entry's header from `src/data/resume.ts` (role, company, place and dates) and the `stack` from its Markdown file. An entry that isn't on the resume shows its title. The animated openings show the same header without the stack, and for jobs without the dates. Clicking a card or an opening opens the project's page, which shows the description, metric and links.
 
 `personal-projects.md` holds the smaller projects that don't need their own card. List them under `collection`, and they appear together on its page:
 
@@ -76,6 +77,7 @@ The resume page is `src/pages/resume.astro`, and its content is in `src/data/res
 - `src/scripts/brand.ts`: grows the navbar name and shows the play button on every page once the main heading scrolls past. On other pages the button opens `/#play`, which starts the range on the home page.
 - `src/scripts/swing.ts`: swing timing shared by both views, and the check for screens that can play the range.
 - `src/art/golfer.ts`: the swing poses and the three finishes that follow the ball, drawn from joint positions at build time.
+- `src/scripts/fold.ts`: the page corner that peels back on a card. `SIZE`, `SPEED` and `BOUNCE` set how it moves. It follows hover and keyboard focus on computers, and scrolling on phones.
 - `src/art/placeholder.ts`: the picture shown until a project has its own image.
 - `src/scripts/header.ts`: paints the range at the top of each project page.
 - `src/Golfer.astro` and `src/Ball.astro`: pixel sprites.

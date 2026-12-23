@@ -3,6 +3,10 @@ title: Soundscape
 description: A one-sentence project description goes here.
 order: 1
 placeholder: true
+image: ./images/soundscape.png
+imageAlt: Soundscape logo
+imageFit: logo
+imageBackground: "#000"
 kind: experience
 role: Software Engineer Intern
 dates: January 2025 – December 2025

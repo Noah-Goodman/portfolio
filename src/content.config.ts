@@ -19,6 +19,8 @@ const projects = defineCollection({
     image: image().optional(),
     imageAlt: z.string().optional(),
     imageFit: z.enum(["preview", "logo"]).default("preview"),
+    // The color behind a logo.
+    imageBackground: z.string().optional(),
     role: z.string().optional(),
     dates: z.string().optional(),
     stack: z.array(z.string()).default([]),

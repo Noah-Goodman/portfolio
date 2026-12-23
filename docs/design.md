@@ -43,9 +43,15 @@ These come from `AGENTS.md`:
   home page the button starts the range; on other pages it opens the home page and starts the range there.
   Below 1024px wide, the links collapse into a hamburger button that slides in a dark green panel with an icon beside each
   link, based on [this Dribbble shot](https://dribbble.com/shots/23033322-Hamburger-Menu).
-- **Project cards:** the top half shows a preview image of the project or the job's logo. Until an image is added, it shows
-  a "coming soon" picture. Clicking anywhere on a card opens that entry's page.
+- **Project cards:** squares filled by a preview image of the project or the job's logo. The text is the same header as on the
+  resume page: role, company, place and dates for jobs, and name and dates for projects. A gradient, 0.6 black at its darkest,
+  keeps it readable over the image. Until an image is added, a pixel picture icon shows. Clicking anywhere on a card opens
+  that entry's page.
   Cards have 8px rounded corners and grow to 1.05 times their size on hover.
+- **Languages and tools:** 8-bit rounded rectangles in one flat color. Gradients are only for buttons.
+- **Page corner:** the top right corner of a card peels back, with a small bounce, to show that it opens a page. On computers it
+  appears on hover or keyboard focus. On phones one card is peeled at a time: the next card takes over once 75% of it is on
+  screen, and scrolling up, the card above takes over once all of it is.
 - **Experience and project pages:** each job has a page at `/experience/[name]` and each project has one at
   `/projects/[name]`. Both use the same format: image, write-up, role, dates, result, stack and links. Until Noah writes
   more, the write-up is the entry's resume bullet points.
@@ -65,7 +71,6 @@ These come from `AGENTS.md`:
 
 ## What still needs work
 
-- All entries need an image: a wide screenshot or a logo.
-- Project descriptions in the animation must be short. About 90 characters fit in the openings.
-- Work experience and projects look the same on the home page, apart from the "View experience" and "View project" labels.
+- Saikawa Lab, Pinned Social, SOFSET, Trny and Personal Projects need an image: a screenshot or a logo.
+- Work experience and projects look the same on the home page, apart from the text.
 - There is no preview image for when the link is shared. It needs the final web address.

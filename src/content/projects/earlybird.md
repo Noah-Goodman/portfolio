@@ -3,6 +3,8 @@ title: EarlyBird
 description: A one-sentence project description goes here.
 order: 5
 placeholder: true
+image: ./images/earlybird.jpg
+imageAlt: A blue bird singing on a branch in front of the rising sun
 dates: October 2025 – Present
 stack: [SwiftUI, TypeScript, Express, MongoDB]
 ---

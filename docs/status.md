@@ -13,6 +13,7 @@ Last updated: December 22, 2026.
 - Resume headers that link to each entry's page. The bullet points are hidden at 960px and below.
 - Role, dates, stack and resume bullet points on the experience and project pages. The bullet points are in both
   `src/data/resume.ts` and `src/content/projects/`, so a wording change goes in both.
+- Square project cards with the resume header over the image, and a page corner that peels back.
 - Support for a preview image or logo on each project.
 - Project list generated from `src/content/projects/`.
 - One "Personal Projects" entry whose page will list Noah's smaller projects.
@@ -28,7 +29,7 @@ Last updated: December 22, 2026.
 
 - [ ] Write a description for each project: Soundscape, Saikawa Lab, Pinned Social, SOFSET, EarlyBird, Trny. All six are
       placeholders. Noah will come back with descriptions, content and feedback on the look.
-- [ ] Add a preview image or logo for each project.
+- [ ] Add a preview image or logo for Saikawa Lab, Pinned Social, SOFSET, Trny and Personal Projects.
 - [ ] Write a fuller about page for each project. The pages show the resume bullet points for now.
 - [ ] Add each project's links and one verified result, and the role for Trny and EarlyBird.
 - [ ] Fill in the list of smaller projects in `src/content/projects/personal-projects.md`.
@@ -56,6 +57,6 @@ except for the opening view, which is now the range.
 | ------------------------ | --------------------------------------------------- | ------------------------------------------ |
 | Glass                    | A fresh pane for each shot                          | One pane; earlier holes stay open          |
 | Mobile                   | Same animation in one column                        | Project list only                          |
-| Animated project content | Title, description, stack, metric and links         | Image, title, description, link to page    |
+| Animated project content | Title, description, stack, metric and links         | Image, resume header, link to page         |
 | Ending                   | A last shot reveals skills, about and contact       | Ends after Personal Projects               |
 | Effects                  | Screen shake, impact flash, optional sound          | Not built                                  |
