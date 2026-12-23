@@ -9,8 +9,9 @@ These come from `AGENTS.md`:
 
 - The animation is never the only way to reach content.
 - Resume, GitHub, LinkedIn and Contact stay visible in the top bar. Contact opens an email to Noah. All five links
-  are plain text until hovered, then show a green 8-bit pill with a black outline and white text. The pills would sit 4px
-  apart if they all showed. The See Projects, Resume and "Play the Range" buttons are always 8-bit pills with a dark green outline. Flat
+  are plain text until hovered, then show a green 8-bit rounded rectangle with a black outline and white text. The rectangles would sit 4px
+  apart if they all showed. The See Projects and Resume buttons are always 8-bit rounded rectangles with a dark green outline.
+  "Play the Range" in the top bar and "Download as PDF" on the resume page are pills in the same style. Flat
   color bands go from lighter at the top to darker at the bottom. The line between two bands steps down one pixel after 17%
   of the button's width for the bottom line, 34% for the next one up, and so on. The buttons brighten on hover.
 - Project content is real text that keyboards and screen readers can reach.

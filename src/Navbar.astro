@@ -13,8 +13,8 @@ const external = (href: string) => href.startsWith("http") ? { target: "_blank",
   NOAH GOODMAN
 </a>
 <nav class="links" aria-label="Main navigation">
-  <a class="pixel-pill green short" href={home ? "#projects" : "/#projects"} data-static-link>Projects</a>
-  {profileLinks.map(({ label, href }) => href ? <a class="pixel-pill green short" href={href} {...external(href)}>{label}</a>
+  <a class="pixel-pill green short rounded" href={home ? "#projects" : "/#projects"} data-static-link>Projects</a>
+  {profileLinks.map(({ label, href }) => href ? <a class="pixel-pill green short rounded" href={href} {...external(href)}>{label}</a>
     : <span class="pending-link" aria-disabled="true" title={`${label} link coming soon`}>{label}<span class="sr-only"> — link coming soon</span></span>)}
 </nav>
 <button class="menu-toggle" type="button" data-menu-toggle aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu"><span></span></button>
@@ -45,10 +45,10 @@ const external = (href: string) => href.startsWith("http") ? { target: "_blank",
   .play-range.pixel-pill:focus-visible { outline-offset: 6px; }
   :global([data-past-name]) .play-range { opacity: 1; visibility: visible; }
   :global(body:has(.is-playing)) .play-range { opacity: 0; visibility: hidden; }
-  /* The pill outlines reach 4px past each link, so this leaves 4px between two pills. */
+  /* The outlines reach 4px past each link, so this leaves 4px between two rounded rectangles. */
   .links { display: flex; align-items: center; gap: 12px; margin-right: 4px; }
   .pending-link { padding: 0 16px; font-size: 14px; font-weight: 500; opacity: .7; }
-  /* A link's pill only shows on hover. */
+  /* A link's rounded rectangle only shows on hover. */
   .links .pixel-pill { color: inherit; transition: color .15s; }
   .links .pixel-pill::before, .links .pixel-pill::after { opacity: 0; filter: none; transition: opacity .15s; }
   .links .pixel-pill:hover { color: #fff; }
