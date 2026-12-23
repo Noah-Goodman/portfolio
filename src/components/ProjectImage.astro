@@ -1,7 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
-import { drawCardPlaceholder, drawPlaceholder } from "./art/placeholder";
+import { drawPlaceholder } from "../art/placeholder";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -10,21 +10,18 @@ interface Props {
   eager?: boolean;
   /** Hides the image from screen readers where a title already names the project. */
   decorative?: boolean;
-  /** Uses the square placeholder made for the project cards. */
-  card?: boolean;
 }
-const { project, sizes, eager = false, decorative = false, card = false } = Astro.props;
+const { project, sizes, eager = false, decorative = false } = Astro.props;
 const { image, imageAlt, imageFit, imageBackground, title } = project.data;
-const art = image ? null : card ? drawCardPlaceholder() : drawPlaceholder();
+const art = image ? null : drawPlaceholder();
 ---
 
 <div class:list={["project-image", image && imageFit]} style={image && imageBackground ? { background: imageBackground } : undefined}>
   {image && <Image src={image} alt={decorative ? "" : imageAlt ?? `${title} preview`} widths={[480, 800, 1280]} sizes={sizes} loading={eager ? "eager" : "lazy"} />}
   {art && (
-    <svg viewBox={`0 0 ${art.width} ${art.height}`} preserveAspectRatio={card ? "xMidYMin slice" : "xMidYMid slice"} aria-hidden="true" shape-rendering="crispEdges">
+    <svg viewBox={`0 0 ${art.width} ${art.height}`} preserveAspectRatio="xMidYMin slice" aria-hidden="true" shape-rendering="crispEdges">
       {art.paths.map(({ fill, d }) => <path fill={fill} d={d} />)}
     </svg>
-    <span class="image-pending">IMAGE COMING SOON</span>
   )}
 </div>
 
@@ -33,5 +30,4 @@ const art = image ? null : card ? drawCardPlaceholder() : drawPlaceholder();
   .project-image :global(img), svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .logo { display: grid; grid-template-rows: 100%; place-items: center; background: #fffdf5; }
   .logo :global(img) { width: auto; max-width: 80%; height: 40%; object-fit: contain; object-position: center; }
-  .image-pending { position: absolute; right: 0; bottom: 9%; left: 0; color: var(--muted); font: 300 13px/1.5 var(--mono); text-align: center; }
 </style>

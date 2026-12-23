@@ -11,8 +11,9 @@ Last updated: December 22, 2026.
   projects.
 - Resume page at `/resume`, with its content in `src/data/resume.ts`. The page leaves the phone number off.
 - Resume headers that link to each entry's page. The bullet points are hidden at 960px and below.
-- Role, dates, stack and resume bullet points on the experience and project pages. The bullet points are in both
+- The project card and resume bullet points on the experience and project pages. The bullet points are in both
   `src/data/resume.ts` and `src/content/projects/`, so a wording change goes in both.
+- One project card component, `src/components/ProjectCard.astro`, for the home page and the entry pages.
 - Square project cards with the resume header over the image, and a page corner that peels back.
 - Support for a preview image or logo on each project.
 - Project list generated from `src/content/projects/`.

@@ -53,7 +53,9 @@ These come from `AGENTS.md`:
   appears on hover or keyboard focus. On phones one card is peeled at a time: the next card takes over once 75% of it is on
   screen, and scrolling up, the card above takes over once all of it is.
 - **Experience and project pages:** each job has a page at `/experience/[name]` and each project has one at
-  `/projects/[name]`. Both use the same format: image, write-up, role, dates, result, stack and links. Until Noah writes
+  `/projects/[name]`. Both use the same format: the project card from the home page, without
+  its link and page corner, and the write-up. On wide screens the card sits to the right
+  of the text, level with its top; at 960px and below it is centered above it. Until Noah writes
   more, the write-up is the entry's resume bullet points.
 - **Personal Projects:** one card and one glass break stand for all of Noah's smaller projects, which don't each need a
   full tile. Its page lists them all.

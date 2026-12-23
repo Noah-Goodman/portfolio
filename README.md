@@ -48,9 +48,9 @@ The full write-up goes here, in Markdown.
 
 Each entry gets its own page. `kind: experience` puts it at `/experience/[file name]`; `kind: project`, the default, puts it at `/projects/[file name]`. The Markdown below the settings is the page's write-up. Only `title`, `description` and `order` are required; anything left out is hidden or marked as coming soon.
 
-Put images in `src/content/projects/images/`. Use `imageFit: preview` for screenshots, which fill the frame, and `imageFit: logo` for logos, which are shown whole on a light background. `imageBackground` sets a different color behind a logo. The home page cards are square with text over the lower half, and the project pages are 16:9. Both keep the top of a preview, so put what matters near the top middle.
+Put images in `src/content/projects/images/`. Use `imageFit: preview` for screenshots, which fill the frame, and `imageFit: logo` for logos, which are shown whole on a light background. `imageBackground` sets a different color behind a logo. Cards are square with text over the lower half and keep the top of a preview, so put what matters near the top middle.
 
-The home page cards show the entry's header from `src/data/resume.ts` (role, company, place and dates) and the `stack` from its Markdown file. An entry that isn't on the resume shows its title. The animated openings show the same header without the stack, and for jobs without the dates. Clicking a card or an opening opens the project's page, which shows the description, metric and links.
+The same card appears on the home page and at the top of the entry's own page, where it isn't a link. It shows the entry's header from `src/data/resume.ts` (role, company, place and dates) and the `stack` from its Markdown file. An entry that isn't on the resume shows its title. The animated openings show the same image and header without the stack, and for jobs without the dates. Clicking a card or an opening opens the project's page, which shows the card and the write-up. `dates`, `metric` and `links` aren't shown, so put links in the write-up.
 
 `personal-projects.md` holds the smaller projects that don't need their own card. List them under `collection`, and they appear together on its page:
 
@@ -81,7 +81,8 @@ The resume page is `src/pages/resume.astro`, and its content is in `src/data/res
 - `src/art/placeholder.ts`: the picture shown until a project has its own image.
 - `src/scripts/header.ts`: paints the range at the top of each project page.
 - `src/Golfer.astro` and `src/Ball.astro`: pixel sprites.
-- `src/ProjectImage.astro`: a project's preview image or logo.
+- `src/components/ProjectCard.astro`: the project card, its page corner, and how it looks as an opening in the glass.
+- `src/components/ProjectImage.astro`: the image, logo or placeholder that fills a card.
 - `src/ProjectPage.astro`: the page layout shared by experience and projects.
 - `src/pages/experience/[id].astro` and `src/pages/projects/[id].astro`: the routes for those pages.
 - `src/data/entries.ts`: the order, addresses and page list for all entries.

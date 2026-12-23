@@ -1,0 +1,319 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectImage from "./ProjectImage.astro";
+import { entryPath } from "../data/entries";
+import { experience, projects as resumeProjects } from "../data/resume";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  /** The card's width at each screen size, for picking an image size. */
+  sizes: string;
+  /** Links the whole card to the entry's page, with the corner that peels. Turn it off on that page itself. */
+  link?: boolean;
+}
+const { project, sizes, link = true } = Astro.props;
+// The card shows the same header as the resume page.
+const job = experience.find(({ id }) => id === project.id);
+const entry = job ?? resumeProjects.find(({ id }) => id === project.id);
+const title = entry?.title ?? project.data.title;
+const detail = job && [job.detail, job.place].filter(Boolean).join(", ");
+const { stack } = project.data;
+---
+
+<article
+  class:list={["project-card", link && "linked"]}
+  id={`project-${project.id}`}
+  data-project-card
+  data-title={project.data.title}
+  aria-labelledby={`title-${project.id}`}
+>
+  <div class="project-hole">
+    <div class="card-image">
+      <ProjectImage project={project} sizes={sizes} eager={!link} decorative={link} />
+    </div>
+    <div class="project-copy">
+      {link ? (
+        <h3 class="project-title" id={`title-${project.id}`}>
+          <a class="project-link" href={entryPath(project)} data-project-link>
+            {title}
+          </a>
+        </h3>
+      ) : (
+        <p class="project-title" id={`title-${project.id}`}>{title}</p>
+      )}
+      {detail && <p class="project-detail">{detail}</p>}
+      {entry?.dates && <p class="project-dates">{entry.dates}</p>}
+      {stack.length > 0 && (
+        <ul class="project-stack">
+          {stack.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+    {link && <canvas class="fold" width="0" height="0" data-fold aria-hidden="true" />}
+  </div>
+</article>
+
+<script>
+  import { setupFolds } from "../scripts/fold";
+  const folds = [...document.querySelectorAll<HTMLElement>("[data-fold]")];
+  setupFolds(
+    folds.map((fold) => fold.closest<HTMLElement>("[data-project-card]")!),
+    document.querySelector("[data-topbar]")!.clientHeight,
+  );
+</script>
+
+<style>
+  .project-card {
+    min-width: 0;
+    scroll-margin-top: calc(var(--topbar-height) + 24px);
+  }
+  /* A square that grows if its text needs more room. */
+  .project-hole {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: clip;
+    isolation: isolate;
+    background: var(--pine);
+    color: var(--cream);
+  }
+  .card-image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  /* A logo sits above the text. */
+  .card-image :global(.logo) {
+    align-items: start;
+    padding-top: 6%;
+  }
+  .card-image :global(.logo img) {
+    height: 41%;
+  }
+  /* The gradient fades in just above the text, then stays at 0.6 behind all of it, however tall the text is. */
+  .project-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    margin-top: -56px;
+    padding: 80px 24px 24px;
+    background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6) 80px);
+  }
+  .fold {
+    position: absolute;
+    top: 0;
+    right: 0;
+    image-rendering: pixelated;
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    .linked {
+      transition: transform 0.2s ease-out;
+    }
+    .linked:hover {
+      transform: scale(1.025);
+    }
+  }
+  /* The title link covers the whole card, or the whole opening in the glass. */
+  .project-link {
+    text-decoration: none;
+  }
+  .project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .project-card:hover .project-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .project-card:focus-within .project-hole {
+    outline: 4px solid var(--orange);
+    outline-offset: 4px;
+  }
+  .project-link:focus-visible {
+    outline: 0;
+  }
+  .project-title {
+    margin: 0;
+    font: 500 20px/1.4 var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .project-detail {
+    margin: 6px 0 0;
+    font: 15px/1.6 var(--mono);
+  }
+  .project-dates {
+    margin: 2px 0 0;
+    font: 14px/1.6 var(--mono);
+  }
+  /* Rounded rectangles with stepped corners and a dark outline like the hero buttons, drawn in 2px pixels. They have one
+     flat color, because gradients are only for buttons. */
+  .project-stack {
+    padding: 0;
+    margin: 18px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+  .project-stack li {
+    position: relative;
+    isolation: isolate;
+    padding: 4px 10px;
+    color: var(--dark);
+    font: 13px/20px var(--mono);
+    white-space: nowrap;
+  }
+  .project-stack li::before,
+  .project-stack li::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+  .project-stack li::before {
+    inset: 0;
+    background: var(--dark);
+    clip-path: polygon(
+      0 8px,
+      2px 8px,
+      2px 4px,
+      4px 4px,
+      4px 2px,
+      8px 2px,
+      8px 0,
+      calc(100% - 8px) 0,
+      calc(100% - 8px) 2px,
+      calc(100% - 4px) 2px,
+      calc(100% - 4px) 4px,
+      calc(100% - 2px) 4px,
+      calc(100% - 2px) 8px,
+      100% 8px,
+      100% calc(100% - 8px),
+      calc(100% - 2px) calc(100% - 8px),
+      calc(100% - 2px) calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 2px),
+      calc(100% - 8px) calc(100% - 2px),
+      calc(100% - 8px) 100%,
+      8px 100%,
+      8px calc(100% - 2px),
+      4px calc(100% - 2px),
+      4px calc(100% - 4px),
+      2px calc(100% - 4px),
+      2px calc(100% - 8px),
+      0 calc(100% - 8px)
+    );
+  }
+  .project-stack li::after {
+    inset: 2px;
+    background: #dfe3bd;
+    clip-path: polygon(
+      0 6px,
+      2px 6px,
+      2px 2px,
+      6px 2px,
+      6px 0,
+      calc(100% - 6px) 0,
+      calc(100% - 6px) 2px,
+      calc(100% - 2px) 2px,
+      calc(100% - 2px) 6px,
+      100% 6px,
+      100% calc(100% - 6px),
+      calc(100% - 2px) calc(100% - 6px),
+      calc(100% - 2px) calc(100% - 2px),
+      calc(100% - 6px) calc(100% - 2px),
+      calc(100% - 6px) 100%,
+      6px 100%,
+      6px calc(100% - 2px),
+      2px calc(100% - 2px),
+      2px calc(100% - 6px),
+      0 calc(100% - 6px)
+    );
+  }
+  @media (max-width: 700px) {
+    .project-copy {
+      padding: 80px 20px 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .linked {
+      transition: none;
+    }
+  }
+  /* While the range plays, each card is an opening in the glass. */
+  :global(.is-playing) .project-card {
+    transform: none;
+    transition: none;
+    position: absolute;
+    width: var(--hole-size);
+    height: var(--hole-size);
+    left: var(--hole-left);
+    top: var(--hole-top);
+    opacity: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  :global(.is-playing) .project-card[data-revealed="true"] {
+    pointer-events: auto;
+  }
+  :global(.is-playing) .project-hole {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    clip-path: var(--hole-clip);
+  }
+  /* The top of an opening is narrow and jagged, so logos and the placeholder sit lower there. */
+  :global(.is-playing) .card-image :global(.logo) {
+    padding-top: 15%;
+  }
+  :global(.is-playing) .card-image :global(.logo img) {
+    height: 32%;
+  }
+  :global(.is-playing) .card-image :global(svg) {
+    transform: translateY(10%);
+  }
+  /* The bottom is narrow too, so the text ends well above it. */
+  :global(.is-playing) .project-copy {
+    align-items: center;
+    padding: 56px calc((100% - var(--hole-copy-width, 68%)) / 2) 21%;
+    background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6) 56px);
+    text-align: center;
+    text-wrap: balance;
+  }
+  :global(.is-playing) .project-title {
+    font-size: var(--hole-title-size, 16px);
+    margin-bottom: 6px;
+  }
+  :global(.is-playing) .project-detail,
+  :global(.is-playing) .project-dates {
+    margin: 0;
+    font-size: var(--hole-body-size, 14px);
+    line-height: 1.4;
+  }
+  /* The lowest line sits where the opening is narrowest. */
+  :global(.is-playing) .project-detail {
+    max-width: 90%;
+  }
+  :global(.is-playing) .project-title:last-child {
+    max-width: 80%;
+  }
+  :global(.is-playing) .project-card:focus-within .project-hole {
+    outline: 0;
+  }
+  :global(.is-playing) .project-card:focus-within .project-link {
+    background: var(--orange);
+    color: var(--dark);
+  }
+  :global(.is-playing) .project-detail + .project-dates,
+  :global(.is-playing) .project-stack,
+  :global(.is-playing) .fold {
+    display: none;
+  }
+</style>

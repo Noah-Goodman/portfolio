@@ -2,7 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import Layout from "./Layout.astro";
-import ProjectImage from "./ProjectImage.astro";
+import ProjectCard from "./components/ProjectCard.astro";
 import { entryPath } from "./data/entries";
 
 interface Props {
@@ -18,19 +18,12 @@ const {
   kind,
   placeholder,
   role,
-  dates,
-  stack,
-  metric,
-  links,
   collection,
 } = project.data;
 // Until an entry has its own description, its page shows the role instead.
 const summary = placeholder && !collection ? role : description;
 const { Content } = await render(project);
 const hasStory = Boolean(project.body?.trim());
-const hasFacts = Boolean(
-  role || dates || metric || stack.length || links.length,
-);
 ---
 
 <Layout
@@ -52,14 +45,14 @@ const hasFacts = Boolean(
       </div>
     </header>
     <div class="project-body">
-      <div class="project-picture">
-        <ProjectImage
-          project={project}
-          sizes="(max-width: 1100px) 90vw, 1000px"
-          eager
-        />
-      </div>
-      <div class:list={["project-columns", hasFacts && "with-facts"]}>
+      <div class="page-columns">
+        <div class="page-card">
+          <ProjectCard
+            project={project}
+            sizes="(max-width: 450px) 90vw, 410px"
+            link={false}
+          />
+        </div>
         <div class="project-story">
           {hasStory && <Content />}
           {!hasStory && !collection && (
@@ -69,52 +62,6 @@ const hasFacts = Boolean(
             <p class="pending">The project list is coming soon.</p>
           )}
         </div>
-        {hasFacts && (
-          <aside aria-label="Details">
-            {role && (
-              <>
-                <h2>Role</h2>
-                <p>{role}</p>
-              </>
-            )}
-            {dates && (
-              <>
-                <h2>Dates</h2>
-                <p>{dates}</p>
-              </>
-            )}
-            {metric && (
-              <>
-                <h2>Result</h2>
-                <p>{metric}</p>
-              </>
-            )}
-            {stack.length > 0 && (
-              <>
-                <h2>Built with</h2>
-                <ul class="stack">
-                  {stack.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              </>
-            )}
-            {links.length > 0 && (
-              <>
-                <h2>Links</h2>
-                <ul>
-                  {links.map(({ label, url }) => (
-                    <li>
-                      <a href={url} target="_blank" rel="noopener noreferrer">
-                        {label} <span aria-hidden="true">↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )}
-          </aside>
-        )}
       </div>
       {collection && collection.length > 0 && (
         <ul class="collection">
@@ -224,21 +171,13 @@ const hasFacts = Boolean(
   .project-body {
     padding-bottom: 72px;
   }
-  .project-picture {
+  .page-card {
     position: relative;
-    aspect-ratio: 16 / 9;
-    margin-top: -150px;
-    border: 6px solid var(--cream);
-  }
-  .project-columns {
-    display: grid;
-    gap: 48px;
-    margin-top: 48px;
-  }
-  .with-facts {
-    grid-template-columns: minmax(0, 1fr) 260px;
+    max-width: 410px;
+    margin: -240px auto 0;
   }
   .project-story {
+    margin-top: 48px;
     max-width: 68ch;
     font-size: 16px;
     line-height: 1.8;
@@ -265,33 +204,6 @@ const hasFacts = Boolean(
   .pending {
     color: var(--muted);
     font-weight: 300;
-  }
-  aside {
-    align-self: start;
-    padding: 24px;
-    background: var(--cream);
-    color: var(--dark);
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  aside h2 {
-    margin: 24px 0 8px;
-    color: var(--rust);
-    font: 500 13px/1.6 var(--mono);
-  }
-  aside h2:first-child {
-    margin-top: 0;
-  }
-  aside p {
-    margin: 0;
-  }
-  aside ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  aside a {
-    text-underline-offset: 4px;
   }
   .stack {
     display: flex;
@@ -368,16 +280,32 @@ const hasFacts = Boolean(
     margin-left: auto;
     text-align: right;
   }
-  @media (max-width: 760px) {
-    .with-facts {
-      grid-template-columns: 1fr;
+  /* The card sits below the scene, to the right of the write-up and level with its top. */
+  @media (min-width: 961px) {
+    .header-inner {
+      padding-bottom: 160px;
     }
+    .page-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      align-items: start;
+      gap: 48px;
+    }
+    .page-card {
+      grid-area: 1 / 2;
+      width: 100%;
+      margin-top: 48px;
+    }
+    .project-story {
+      grid-area: 1 / 1;
+    }
+  }
+  @media (max-width: 760px) {
     .header-inner {
       padding-bottom: 200px;
     }
-    .project-picture {
-      margin-top: -90px;
-      border-width: 4px;
+    .page-card {
+      margin-top: -168px;
     }
   }
 </style>

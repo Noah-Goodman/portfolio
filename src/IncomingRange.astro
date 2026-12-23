@@ -3,28 +3,13 @@ import type { CollectionEntry } from "astro:content";
 import Ball from "./Ball.astro";
 import GlassCta from "./GlassCta.astro";
 import Golfer from "./Golfer.astro";
-import ProjectImage from "./ProjectImage.astro";
-import { entryPath } from "./data/entries";
+import ProjectCard from "./components/ProjectCard.astro";
 import { profileLinks } from "./data/profile";
-import { experience, projects as resumeProjects } from "./data/resume";
 
 interface Props {
   projects: CollectionEntry<"projects">[];
 }
 const { projects } = Astro.props;
-// Each card shows the same header as the resume page.
-const cards = projects.map((project) => {
-  const job = experience.find(({ id }) => id === project.id);
-  const entry = job ?? resumeProjects.find(({ id }) => id === project.id);
-  return {
-    project,
-    header: {
-      title: entry?.title ?? project.data.title,
-      detail: job && [job.detail, job.place].filter(Boolean).join(", "),
-      dates: entry?.dates,
-    },
-  };
-});
 const resume = profileLinks.find(
   ({ label, href }) => label === "Resume" && href,
 );
@@ -97,48 +82,11 @@ const resume = profileLinks.find(
         <div class="glass-glare"></div>
       </div>
       <div class="project-grid">
-        {cards.map(({ project, header }) => (
-          <article
-            class="project-card"
-            id={`project-${project.id}`}
-            data-project-card
-            data-title={project.data.title}
-            aria-labelledby={`title-${project.id}`}
-          >
-            <div class="project-hole">
-              <div class="card-image">
-                <ProjectImage
-                  project={project}
-                  sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 410px"
-                  decorative
-                  card
-                />
-              </div>
-              <div class="project-copy">
-                <h3 id={`title-${project.id}`}>
-                  <a
-                    class="project-link"
-                    href={entryPath(project)}
-                    data-project-link
-                  >
-                    {header.title}
-                  </a>
-                </h3>
-                {header.detail && (
-                  <p class="project-detail">{header.detail}</p>
-                )}
-                {header.dates && <p class="project-dates">{header.dates}</p>}
-                {project.data.stack.length > 0 && (
-                  <ul class="project-stack">
-                    {project.data.stack.map((item) => (
-                      <li>{item}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-              <canvas class="fold" width="0" height="0" data-fold aria-hidden="true" />
-            </div>
-          </article>
+        {projects.map((project) => (
+          <ProjectCard
+            project={project}
+            sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 410px"
+          />
         ))}
       </div>
       <div class="range-effects" aria-hidden="true">
@@ -168,17 +116,12 @@ const resume = profileLinks.find(
 </div>
 
 <script>
-  import { setupFolds } from "./scripts/fold";
   import { setupHero } from "./scripts/hero";
   import { setupIncomingRange } from "./scripts/flight";
   const hero = document.querySelector<HTMLElement>("[data-hero]");
   const portfolio = document.querySelector<HTMLElement>(".incoming-portfolio");
   if (hero && portfolio) {
     const opening = setupHero(hero);
-    setupFolds(
-      [...portfolio.querySelectorAll<HTMLElement>("[data-project-card]")],
-      document.querySelector("[data-topbar]")!.clientHeight,
-    );
     setupIncomingRange(portfolio, opening, async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
@@ -305,196 +248,6 @@ const resume = profileLinks.find(
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
   }
-  .project-card {
-    min-width: 0;
-    scroll-margin-top: calc(var(--topbar-height) + 24px);
-  }
-  .project-hole {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background: var(--cream);
-    color: var(--dark);
-  }
-  .card-image {
-    border-bottom: 4px solid var(--dark);
-  }
-  .card-image :global(.image-pending) {
-    display: none;
-  }
-  .fold {
-    display: none;
-  }
-  /* Only in the project list: openings in the glass keep their shape and size. The card is a square, but grows if its
-     text needs more room. */
-  .incoming-portfolio:not(.is-playing) .project-hole {
-    justify-content: flex-end;
-    height: auto;
-    aspect-ratio: 1;
-    border-radius: 8px;
-    overflow: clip;
-    isolation: isolate;
-    background: var(--pine);
-    color: var(--cream);
-  }
-  .incoming-portfolio:not(.is-playing) .card-image {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border: 0;
-  }
-  /* A logo sits above the text. */
-  .incoming-portfolio:not(.is-playing) .card-image :global(.logo) {
-    align-items: start;
-    padding-top: 6%;
-  }
-  .incoming-portfolio:not(.is-playing) .card-image :global(.logo img) {
-    height: 41%;
-  }
-  /* The gradient fades in just above the text, then stays at 0.6 behind all of it, however tall the text is. */
-  .incoming-portfolio:not(.is-playing) .project-copy {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    margin-top: -56px;
-    padding: 80px 24px 24px;
-    background: linear-gradient(rgb(0 0 0 / 0), rgb(0 0 0 / 0.6) 80px);
-  }
-  .incoming-portfolio:not(.is-playing) .fold {
-    position: absolute;
-    top: 0;
-    right: 0;
-    display: block;
-    image-rendering: pixelated;
-    pointer-events: none;
-  }
-  @media (hover: hover) {
-    .incoming-portfolio:not(.is-playing) .project-card {
-      transition: transform 0.2s ease-out;
-    }
-    .incoming-portfolio:not(.is-playing) .project-card:hover {
-      transform: scale(1.025);
-    }
-  }
-  /* The title link covers the whole card, or the whole opening in the glass. */
-  .project-link {
-    text-decoration: none;
-  }
-  .project-link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-  .project-card:hover .project-link {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-  }
-  .project-card:focus-within .project-hole {
-    outline: 4px solid var(--orange);
-    outline-offset: 4px;
-  }
-  .project-link:focus-visible {
-    outline: 0;
-  }
-  h3 {
-    margin: 0;
-    font: 500 20px/1.4 var(--mono);
-    overflow-wrap: anywhere;
-  }
-  .project-detail {
-    margin: 6px 0 0;
-    font: 15px/1.6 var(--mono);
-  }
-  .project-dates {
-    margin: 2px 0 0;
-    font: 14px/1.6 var(--mono);
-  }
-  /* Rounded rectangles with stepped corners and a dark outline like the hero buttons, drawn in 2px pixels. They have one
-     flat color, because gradients are only for buttons. */
-  .project-stack {
-    padding: 0;
-    margin: 18px 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    list-style: none;
-  }
-  .project-stack li {
-    position: relative;
-    isolation: isolate;
-    padding: 4px 10px;
-    color: var(--dark);
-    font: 13px/20px var(--mono);
-    white-space: nowrap;
-  }
-  .project-stack li::before,
-  .project-stack li::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-  }
-  .project-stack li::before {
-    inset: 0;
-    background: var(--dark);
-    clip-path: polygon(
-      0 8px,
-      2px 8px,
-      2px 4px,
-      4px 4px,
-      4px 2px,
-      8px 2px,
-      8px 0,
-      calc(100% - 8px) 0,
-      calc(100% - 8px) 2px,
-      calc(100% - 4px) 2px,
-      calc(100% - 4px) 4px,
-      calc(100% - 2px) 4px,
-      calc(100% - 2px) 8px,
-      100% 8px,
-      100% calc(100% - 8px),
-      calc(100% - 2px) calc(100% - 8px),
-      calc(100% - 2px) calc(100% - 4px),
-      calc(100% - 4px) calc(100% - 4px),
-      calc(100% - 4px) calc(100% - 2px),
-      calc(100% - 8px) calc(100% - 2px),
-      calc(100% - 8px) 100%,
-      8px 100%,
-      8px calc(100% - 2px),
-      4px calc(100% - 2px),
-      4px calc(100% - 4px),
-      2px calc(100% - 4px),
-      2px calc(100% - 8px),
-      0 calc(100% - 8px)
-    );
-  }
-  .project-stack li::after {
-    inset: 2px;
-    background: #dfe3bd;
-    clip-path: polygon(
-      0 6px,
-      2px 6px,
-      2px 2px,
-      6px 2px,
-      6px 0,
-      calc(100% - 6px) 0,
-      calc(100% - 6px) 2px,
-      calc(100% - 2px) 2px,
-      calc(100% - 2px) 6px,
-      100% 6px,
-      100% calc(100% - 6px),
-      calc(100% - 2px) calc(100% - 6px),
-      calc(100% - 2px) calc(100% - 2px),
-      calc(100% - 6px) calc(100% - 2px),
-      calc(100% - 6px) 100%,
-      6px 100%,
-      6px calc(100% - 2px),
-      2px calc(100% - 2px),
-      2px calc(100% - 6px),
-      0 calc(100% - 6px)
-    );
-  }
   .scenery,
   .range-effects,
   .stage-toolbar {
@@ -560,64 +313,6 @@ const resume = profileLinks.find(
   }
   .is-playing .project-grid {
     display: block;
-  }
-  .is-playing .project-card {
-    position: absolute;
-    width: var(--hole-size);
-    height: var(--hole-size);
-    left: var(--hole-left);
-    top: var(--hole-top);
-    opacity: 0;
-    z-index: 3;
-    pointer-events: none;
-  }
-  .is-playing .project-card[data-revealed="true"] {
-    pointer-events: auto;
-  }
-  .is-playing .project-hole {
-    display: block;
-    clip-path: var(--hole-clip);
-  }
-  .is-playing .card-image {
-    height: var(--hole-image-height, 42%);
-  }
-  /* The top of an opening is narrow and jagged, so pictures sit lower there. */
-  .is-playing .card-image :global(.logo) {
-    align-items: end;
-    padding-bottom: 5%;
-  }
-  .is-playing .card-image :global(.logo img) {
-    height: 72%;
-  }
-  .is-playing .card-image :global(svg) {
-    transform: translateY(22%);
-  }
-  .is-playing .project-copy {
-    display: block;
-    width: var(--hole-copy-width, 68%);
-    margin: auto;
-    padding: 10px 0 0;
-    text-align: center;
-  }
-  .is-playing h3 {
-    font-size: var(--hole-title-size, 16px);
-    margin-bottom: 6px;
-  }
-  .is-playing .project-detail,
-  .is-playing .project-dates {
-    margin: 0;
-    font-size: var(--hole-body-size, 14px);
-    line-height: 1.4;
-  }
-  .is-playing .project-card:focus-within .project-hole {
-    outline: 0;
-  }
-  .is-playing .project-card:focus-within .project-link {
-    background: var(--orange);
-  }
-  .is-playing .project-detail + .project-dates,
-  .is-playing .project-stack {
-    display: none;
   }
   .crack-layer {
     position: absolute;
@@ -741,9 +436,6 @@ const resume = profileLinks.find(
     .project-grid {
       grid-template-columns: 1fr;
     }
-    .incoming-portfolio:not(.is-playing) .project-copy {
-      padding: 80px 20px 20px;
-    }
     .section-heading {
       align-items: start;
       flex-direction: column;
@@ -751,9 +443,6 @@ const resume = profileLinks.find(
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .incoming-portfolio:not(.is-playing) .project-card {
-      transition: none;
-    }
     .scenery,
     .range-effects,
     .stage-toolbar {

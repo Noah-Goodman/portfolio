@@ -248,10 +248,9 @@ export function createGlass(stage: HTMLElement, cards: HTMLElement[]) {
     card.style.setProperty("--hole-size", `${size}px`);
     card.style.setProperty("--hole-left", `${left}px`);
     card.style.setProperty("--hole-top", `${top}px`);
-    // Small openings trade the picture for text space.
-    card.style.setProperty("--hole-image-height", radius < 115 ? "36%" : "42%");
-    card.style.setProperty("--hole-copy-width", radius < 115 ? "75%" : "68%");
-    card.style.setProperty("--hole-title-size", `${clamp(radius * .125, 13, 18)}px`);
+    // Text in small openings runs closer to the edge.
+    card.style.setProperty("--hole-copy-width", radius < 100 ? "82%" : radius < 115 ? "75%" : "68%");
+    card.style.setProperty("--hole-title-size", `${clamp(radius * .125, 12, 18)}px`);
     card.style.setProperty("--hole-body-size", `${clamp(radius * .1077, 11, 14)}px`);
     card.style.setProperty("--hole-clip", `polygon(${pixelPolygon(hole.points).map(([x, y]) => `${(x - left) / size * 100}% ${(y - top) / size * 100}%`).join(",")})`);
     const { element: cracks, c } = canvas(width, height);
