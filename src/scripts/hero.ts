@@ -3,11 +3,13 @@ import { setupCta } from "./cta";
 import { GOLFER, IMPACT, SHOT_BALL, showPose, supportsRange } from "./swing";
 
 const SWING_MS = 2600;
+/** Where the opening swing begins: the top of the backswing, so the ball is hit before a visitor can scroll past. */
+const START = .16;
 /** Degrees left of straight up. */
 const LAUNCH_ANGLE = 10;
 /** How far through its flight the ball crosses the top edge. */
 const LEAVES_AT = .82;
-/** When the ball comes back into view, in milliseconds from the start of the swing. */
+/** When the ball comes back into view, in milliseconds from the start of a full swing. */
 const RETURN_MS = 2455;
 /** Grass kept between the hill and the buttons on small screens, in CSS pixels. */
 const MIN_GRASS = 44;
@@ -98,8 +100,10 @@ export function setupHero(hero: HTMLElement) {
 
   function swing() {
     if (reduced.matches) return;
-    const began = performance.now();
+    let began: number | undefined;
     const step = (now: number) => {
+      // The clock starts on the first frame drawn, so a slow load or a background tab doesn't skip the shot.
+      began ??= now - START * SWING_MS;
       const phase = (now - began) / SWING_MS;
       if (reduced.matches) {
         showPose(poses, 0);
@@ -122,8 +126,9 @@ export function setupHero(hero: HTMLElement) {
 
   new ResizeObserver(layout).observe(hero);
   document.fonts.ready.then(layout);
+  if (!reduced.matches) showPose(poses, START);
   layout();
-  window.setTimeout(swing, 900);
+  swing();
   // A window that grows large enough after the swing gets the finished break.
   supportsRange.addEventListener("change", () => {
     layout();
