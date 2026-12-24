@@ -49,7 +49,8 @@ These come from `AGENTS.md`:
   that entry's page.
   Cards have 8px rounded corners and grow to 1.05 times their size on hover.
 - **Languages and tools:** 8-bit rounded rectangles in one flat color. Gradients are only for buttons.
-- **Page corner:** the top right corner of a card peels back, with a small bounce, to show that it opens a page. On computers it
+- **Page corner:** the top right corner of a card peels back, with a small bounce, to show that it opens a page. The flap
+  has the same 8px rounded corner as the card, drawn as a smooth curve like the card's. On computers it
   appears on hover or keyboard focus. On phones one card is peeled at a time: the next card takes over once 75% of it is on
   screen, and scrolling up, the card above takes over once all of it is.
 - **Experience and project pages:** each job has a page at `/experience/[name]` and each project has one at
