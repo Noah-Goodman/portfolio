@@ -17,6 +17,7 @@ const job = experience.find(({ id }) => id === project.id);
 const entry = job ?? resumeProjects.find(({ id }) => id === project.id);
 const title = entry?.title ?? project.data.title;
 const detail = job && [job.detail, job.place].filter(Boolean).join(", ");
+const dates = entry?.dates ?? project.data.dates;
 const { stack } = project.data;
 ---
 
@@ -49,14 +50,21 @@ const { stack } = project.data;
         </p>
       )}
       {detail && <p class="project-detail">{detail}</p>}
-      {entry?.dates && <p class="project-dates">{entry.dates}</p>}
-      {stack.length > 0 && (
-        <ul class="project-stack">
-          {stack.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      )}
+      {dates && <p class="project-dates">{dates}</p>}
+      <div class="project-more">
+        <div>
+          {link && project.data.description && (
+            <p class="project-description">{project.data.description}</p>
+          )}
+          {stack.length > 0 && (
+            <ul class="project-stack">
+              {stack.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
     </div>
     {link && (
       <canvas class="fold" width="0" height="0" data-fold aria-hidden="true" />
@@ -129,7 +137,8 @@ const { stack } = project.data;
     position: absolute;
     inset: 0;
   }
-  .project-card:hover .project-link {
+  /* The fold shows that a card opens a page. The range has no fold, so the title is underlined there. */
+  :global(.is-playing) .project-card:hover .project-link {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 6px;
@@ -153,6 +162,10 @@ const { stack } = project.data;
   .project-dates {
     margin: 2px 0 0;
     font: 14px/1.6 var(--mono);
+  }
+  /* Only the panels on large screens show the description. */
+  .project-description {
+    display: none;
   }
   /* Rounded rectangles with stepped corners and a dark outline like the hero buttons, drawn in 2px pixels. They have one
      flat color, because gradients are only for buttons. */
@@ -269,6 +282,7 @@ const { stack } = project.data;
   }
   :global(.is-playing) .card-image :global(.logo img) {
     height: 32%;
+    max-width: 56%;
   }
   :global(.is-playing) .card-image :global(svg) {
     transform: translateY(10%);
@@ -306,7 +320,7 @@ const { stack } = project.data;
     color: var(--dark);
   }
   :global(.is-playing) .project-detail + .project-dates,
-  :global(.is-playing) .project-stack,
+  :global(.is-playing) .project-more,
   :global(.is-playing) .fold {
     display: none;
   }

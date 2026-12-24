@@ -1,7 +1,7 @@
 ---
 title: Personal Projects
 description: A collection of my smaller personal projects.
-order: 7
+order: 9
 placeholder: true
 collection: []
 ---

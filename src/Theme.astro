@@ -29,6 +29,12 @@
     font-family: var(--mono);
     scroll-padding-top: calc(var(--topbar-height) + 20px);
   }
+  /* In-page links glide to their target. The range's own scroll jumps pass behavior: "instant", which overrides this. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   body {
     margin: 0;
   }

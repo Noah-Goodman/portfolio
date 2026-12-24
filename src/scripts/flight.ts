@@ -15,7 +15,7 @@ const RETURN_KEY = "range-shot";
 /** The opening view's button leaves before the range opens, and comes back afterwards. */
 type Opening = { knockThrough: () => Promise<void>; restore: () => void };
 
-export function setupIncomingRange(portfolio: HTMLElement, opening: Opening, loadLibraries: () => Promise<AnimationLibraries>) {
+export function setupRange(portfolio: HTMLElement, opening: Opening, loadLibraries: () => Promise<AnimationLibraries>) {
   const stage = portfolio.querySelector<HTMLElement>("#range-stage")!;
   const cards = [...stage.querySelectorAll<HTMLElement>("[data-project-card]")];
   const start = portfolio.querySelector<HTMLButtonElement>("[data-start-animation]")!;

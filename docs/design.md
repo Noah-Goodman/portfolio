@@ -43,22 +43,29 @@ These come from `AGENTS.md`:
   home page the button starts the range; on other pages it opens the home page and starts the range there.
   Below 1024px wide, the links collapse into a hamburger button that slides in a dark green panel with an icon beside each
   link, based on [this Dribbble shot](https://dribbble.com/shots/23033322-Hamburger-Menu).
-- **Project cards:** squares filled by a preview image of the project or the job's logo. The text is the same header as on the
+- **Project cards:** the home page shows only Noah's projects, not his jobs. Cards are squares filled by a preview image of the project or the job's logo. The text is the same header as on the
   resume page: role, company, place and dates for jobs, and name and dates for projects. A gradient, 0.6 black at its darkest,
   keeps it readable over the image. Until an image is added, a pixel picture icon shows. Clicking anywhere on a card opens
   that entry's page.
   Cards have 8px rounded corners and grow to 1.05 times their size on hover.
+- **Project panels:** above 1050px wide, with a mouse, the home page cards sit in one row of tall panels. The one pointed
+  at or focused widens over 350 ms to show its description and tools, and stays open until another takes over. The first
+  is open when the page loads. Smaller screens and touchscreens show the square cards.
+- **Work experience button:** an orange "See Work Experience" button is centered under the project cards. It opens the resume
+  page at its Experience section, and hides while the range plays.
 - **Languages and tools:** 8-bit rounded rectangles in one flat color. Gradients are only for buttons.
 - **Page corner:** the top right corner of a card peels back, with a small bounce, to show that it opens a page. The flap
   has the same 8px rounded corner as the card, drawn as a smooth curve like the card's. On computers it
-  appears on hover or keyboard focus. On phones one card is peeled at a time: the next card takes over once 75% of it is on
+  appears on hover or keyboard focus, so titles aren't underlined on hover. On the panels it starts 100 ms after the panel
+  starts to widen. On phones one card is peeled at a time: the next card takes over once 75% of it is on
   screen, and scrolling up, the card above takes over once all of it is.
 - **Experience and project pages:** each job has a page at `/experience/[name]` and each project has one at
-  `/projects/[name]`. Both use the same format: the project card from the home page, without
+  `/projects/[name]`. Job pages are linked only from the resume page, link back to it, and
+  have no previous or next links. Both use the same format: the project card, without
   its link and page corner, and the write-up. On wide screens the card sits to the right
   of the text, level with its top; at 960px and below it is centered above it. Until Noah writes
   more, the write-up is the entry's resume bullet points.
-- **Personal Projects:** one card and one glass break stand for all of Noah's smaller projects, which don't each need a
+- **Personal Projects:** hidden until at least one project is listed in it. One card and one glass break stand for all of Noah's smaller projects, which don't each need a
   full tile. Its page lists them all.
 - **Resume page:** `/resume` has a beige background and black text. Contact, education and skills sit in a left sidebar,
   with experience and projects on the right. At 960px wide and below it becomes one column with skills last. The content
@@ -76,5 +83,4 @@ These come from `AGENTS.md`:
 
 ## What still needs work
 
-- Saikawa Lab, Pinned Social, SOFSET, Trny and Personal Projects need an image: a screenshot or a logo.
-- Work experience and projects look the same on the home page, apart from the text.
+- Saikawa Lab, Pinned Social, SOFSET and Personal Projects need an image: a screenshot or a logo.

@@ -1,3 +1,5 @@
+import { widenedAt } from "./panels";
+
 /**
  * The folded corner that shows a project card opens a page. It is drawn in 4px pixels on a canvas that stays empty until
  * the corner peels. Only the flap's corner is a smooth curve, to match the card.
@@ -7,6 +9,8 @@ const PIXEL = 4;
 const SIZE = 84;
 /** How long the fold takes to open, bounce included, or to close, in ms. */
 const SPEED = 300;
+/** How long after a large-screen panel starts to widen its fold starts, in ms. */
+const DELAY = 100;
 /** Higher goes further past the final size before settling: 2.2 is about 14%. */
 const BOUNCE = 2.2;
 const COLORS = { edge: "#142d27", page: "#f1844d", pageShade: "#d4662f", back: "#f8f1d9", crease: "#e0cf9c", shadow: "rgb(0 0 0 / .35)" };
@@ -62,7 +66,7 @@ function draw(canvas: HTMLCanvasElement, length: number) {
 }
 
 /** Returns a function that opens or closes the card's corner from wherever it is now. */
-function createFold(card: HTMLElement, reducedMotion: MediaQueryList) {
+function createFold(card: HTMLElement, reducedMotion: MediaQueryList, panels: MediaQueryList) {
   const canvas = card.querySelector<HTMLCanvasElement>("[data-fold]")!;
   let progress = 0;
   let frame = 0;
@@ -73,15 +77,17 @@ function createFold(card: HTMLElement, reducedMotion: MediaQueryList) {
     const from = progress;
     const to = open ? 1 : 0;
     const ease = open ? openEase : closeEase;
-    const start = performance.now();
+    const now = performance.now();
+    // A panel that is already open doesn't widen, so its fold starts right away.
+    const start = () => (open && panels.matches ? Math.max(now, widenedAt(card) + DELAY) : now);
     cancelAnimationFrame(frame);
     const step = (now: number) => {
-      const t = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start) / SPEED));
+      const t = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, (now - start()) / SPEED));
       progress = t < 1 ? from + (to - from) * ease(t) : to;
       draw(canvas, SIZE * progress);
       if (t < 1) frame = requestAnimationFrame(step);
     };
-    step(start);
+    step(now);
   };
 }
 
@@ -146,7 +152,8 @@ function foldOnScroll(cards: HTMLElement[], folds: ((open: boolean) => void)[], 
 export function setupFolds(cards: HTMLElement[], barHeight: number) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phone = window.matchMedia("(hover: none) and (max-width: 700px)");
-  const folds = cards.map((card) => createFold(card, reducedMotion));
+  const panels = window.matchMedia("(min-width: 1051px) and (hover: hover)");
+  const folds = cards.map((card) => createFold(card, reducedMotion, panels));
   cards.forEach((card, index) => foldOnHover(card, folds[index]!));
   let stop: (() => void) | null = null;
   const update = () => {

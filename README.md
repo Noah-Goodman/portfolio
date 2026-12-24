@@ -19,7 +19,7 @@ npm run preview
 
 ## Projects and experience
 
-Entries live in `src/content/projects/*.md`. They are ordered by `order`; the shot count comes from the collection. The entries have their resume bullet points but still need descriptions, and most need images.
+Entries live in `src/content/projects/*.md`. They are ordered by `order`. The home page shows only projects, and the shot count comes from how many there are. The entries have their resume bullet points but still need descriptions, and most need images.
 
 ```yaml
 ---
@@ -46,13 +46,13 @@ links:
 The full write-up goes here, in Markdown.
 ```
 
-Each entry gets its own page. `kind: experience` puts it at `/experience/[file name]`; `kind: project`, the default, puts it at `/projects/[file name]`. The Markdown below the settings is the page's write-up. Only `title`, `description` and `order` are required; anything left out is hidden or marked as coming soon.
+Each entry gets its own page. `kind: experience` puts it at `/experience/[file name]`; `kind: project`, the default, puts it at `/projects/[file name]`. Experience pages are linked only from the resume page, so each one needs an entry in `src/data/resume.ts`. The Markdown below the settings is the page's write-up. Only `title`, `description` and `order` are required; anything left out is hidden or marked as coming soon.
 
 Put images in `src/content/projects/images/`. Use `imageFit: preview` for screenshots, which fill the frame, and `imageFit: logo` for logos, which are shown whole on a light background. `imageBackground` sets a different color behind a logo. Cards are square with text over the lower half and keep the top of a preview, so put what matters near the top middle.
 
-The same card appears on the home page and at the top of the entry's own page, where it isn't a link. It shows the entry's header from `src/data/resume.ts` (role, company, place and dates) and the `stack` from its Markdown file. An entry that isn't on the resume shows its title. The animated openings show the same image and header without the stack, and for jobs without the dates. Clicking a card or an opening opens the project's page, which shows the card and the write-up. `dates`, `metric` and `links` aren't shown, so put links in the write-up.
+The same card appears at the top of the entry's own page, where it isn't a link, and on the home page for projects. It shows the entry's header from `src/data/resume.ts` (role, company, place and dates) and the `stack` from its Markdown file. An entry that isn't on the resume shows its `title` and `dates`. The animated openings show the same image and header without the stack. On large screens the home page cards are panels, and the open one also shows the `description`. Clicking a card or an opening opens the project's page, which shows the card and the write-up. `metric` and `links` aren't shown, so put links in the write-up.
 
-`personal-projects.md` holds the smaller projects that don't need their own card. List them under `collection`, and they appear together on its page:
+`personal-projects.md` holds the smaller projects that don't need their own card. List them under `collection`, and they appear together on its page. While `collection` is empty, the entry has no card, shot or page:
 
 ```yaml
 collection:
@@ -68,8 +68,8 @@ The resume page is `src/pages/resume.astro`, and its content is in `src/data/res
 
 ## Animation
 
-- `src/IncomingRange.astro`: opening view, opt-in controls, semantic cards, desktop scene, and client-side GSAP imports.
-- `src/scripts/flight.ts`: one swing/flight/impact segment per entry, scroll pinning, rewind, resizing, and exit behavior.
+- `src/HomePage.astro`: opening view, opt-in controls, semantic cards, desktop scene, and client-side GSAP imports.
+- `src/scripts/flight.ts`: one swing/flight/impact segment per project, scroll pinning, rewind, resizing, and exit behavior.
 - `src/scripts/glass.ts`: deterministic pixel cracks, circular openings, highlighted rims, and falling shards. Geometry is generated at setup or resize; scrolling updates only transforms and opacity.
 - `src/scripts/scene.ts`: paints the driving range for the opening view and the animation.
 - `src/scripts/hero.ts`: lays out the opening view for wide and small screens and plays one swing on load. `LAUNCH_ANGLE` sets the ball's direction, in degrees left of straight up.
@@ -77,7 +77,8 @@ The resume page is `src/pages/resume.astro`, and its content is in `src/data/res
 - `src/scripts/brand.ts`: grows the navbar name and shows the play button on every page once the main heading scrolls past. On other pages the button opens `/#play`, which starts the range on the home page.
 - `src/scripts/swing.ts`: swing timing shared by both views, and the check for screens that can play the range.
 - `src/art/golfer.ts`: the swing poses and the three finishes that follow the ball, drawn from joint positions at build time.
-- `src/scripts/fold.ts`: the page corner that peels back on a card. `SIZE`, `SPEED` and `BOUNCE` set how it moves. It follows hover and keyboard focus on computers, and scrolling on phones.
+- `src/scripts/fold.ts`: the page corner that peels back on a card. `SIZE`, `SPEED` and `BOUNCE` set how it moves, and `DELAY` sets how long after a panel starts to widen it starts. It follows hover and keyboard focus on computers, and scrolling on phones.
+- `src/scripts/panels.ts`: opens the project panel that the mouse or keyboard focus reaches on large screens. The panels' look is in `src/HomePage.astro`.
 - `src/art/placeholder.ts`: the picture shown until a project has its own image.
 - `src/scripts/header.ts`: paints the range at the top of each project page.
 - `src/Golfer.astro` and `src/Ball.astro`: pixel sprites.

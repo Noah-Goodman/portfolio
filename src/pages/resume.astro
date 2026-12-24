@@ -53,7 +53,7 @@ const sections = [
       </aside>
       <div class="main">
         {sections.map(({ name, path, entries }) => (
-          <section>
+          <section id={name.toLowerCase()}>
             <h2>{name}</h2>
             {entries.map(({ id, title, detail, place, dates, points }) => (
               <article>
@@ -203,6 +203,9 @@ const sections = [
   .main {
     padding-left: 56px;
     border-left: 1px solid #cfc6a4;
+  }
+  .main section {
+    scroll-margin-top: calc(var(--topbar-height) + 56px);
   }
   .main h2 {
     margin-bottom: 6px;

@@ -15,7 +15,7 @@ const resume = profileLinks.find(
 );
 ---
 
-<div class="incoming-portfolio" id="top">
+<div class="home-page" id="top">
   <section class="hero" aria-labelledby="intro-title" data-hero>
     <div class="hero-scene" data-hero-range aria-hidden="true">
       <canvas data-hero-scene></canvas>
@@ -60,12 +60,7 @@ const resume = profileLinks.find(
     id="projects"
     aria-labelledby="projects-title"
   >
-    <div class="section-heading">
-      <h2 id="projects-title">SELECTED WORK</h2>
-      <span>
-        {String(projects.length).padStart(2, "0")} PROJECTS & EXPERIENCE
-      </span>
-    </div>
+    <h2 id="projects-title">SELECTED WORK</h2>
     <div class="range-stage" id="range-stage">
       <div class="stage-toolbar">
         <span class="range-title">THE RANGE</span>
@@ -88,11 +83,15 @@ const resume = profileLinks.find(
         </div>
         <div class="glass-glare"></div>
       </div>
-      <div class="project-grid">
+      <div
+        class="project-grid"
+        style={{ "--closed": projects.length - 1 }}
+        data-panels
+      >
         {projects.map((project) => (
           <ProjectCard
             project={project}
-            sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 410px"
+            sizes="(max-width: 700px) 90vw, (max-width: 1050px) 45vw, 560px"
           />
         ))}
       </div>
@@ -105,6 +104,14 @@ const resume = profileLinks.find(
           <Ball />
         </div>
       </div>
+    </div>
+    <div class="work-link">
+      <a class="pixel-pill orange rounded" href="/resume#experience">
+        See Work Experience{" "}
+        <span class="arrow" aria-hidden="true">
+          →
+        </span>
+      </a>
     </div>
   </section>
   <p
@@ -123,13 +130,15 @@ const resume = profileLinks.find(
 </div>
 
 <script>
+  import { setupPanels } from "./scripts/panels";
   import { setupHero } from "./scripts/hero";
-  import { setupIncomingRange } from "./scripts/flight";
+  import { setupRange } from "./scripts/flight";
+  setupPanels(document.querySelector<HTMLElement>("[data-panels]")!);
   const hero = document.querySelector<HTMLElement>("[data-hero]");
-  const portfolio = document.querySelector<HTMLElement>(".incoming-portfolio");
+  const portfolio = document.querySelector<HTMLElement>(".home-page");
   if (hero && portfolio) {
     const opening = setupHero(hero);
-    setupIncomingRange(portfolio, opening, async () => {
+    setupRange(portfolio, opening, async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
@@ -219,6 +228,15 @@ const resume = profileLinks.find(
     gap: 16px;
     margin-top: 104px;
   }
+  .work-link {
+    display: flex;
+    justify-content: center;
+    margin-top: 56px;
+  }
+  .is-playing .work-link {
+    display: none;
+  }
+  .work-link .arrow,
   .hero-actions .arrow {
     margin-left: 10px;
   }
@@ -231,21 +249,10 @@ const resume = profileLinks.find(
     margin: auto;
     padding: 0 clamp(24px, 6vw, 88px) 72px;
   }
-  .section-heading {
-    padding: 32px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-  }
   h2 {
     margin: 0;
+    padding: 32px 0;
     font: 500 22px/1.4 var(--mono);
-  }
-  .section-heading > span {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 300;
   }
   .range-stage {
     position: relative;
@@ -278,7 +285,7 @@ const resume = profileLinks.find(
     max-width: none;
     padding: 0;
   }
-  .is-playing .section-heading {
+  .is-playing h2 {
     display: none;
   }
   .is-playing .range-stage {
@@ -443,17 +450,121 @@ const resume = profileLinks.find(
     .project-grid {
       grid-template-columns: 1fr;
     }
-    .section-heading {
-      align-items: start;
-      flex-direction: column;
-      gap: 10px;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     .scenery,
     .range-effects,
     .stage-toolbar {
       display: none !important;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Set at every size, so the panels don't grow from nothing when the layout switches to them. */
+  .project-grid {
+    --open: 2.5;
+    .project-card {
+      flex: 1 1 0;
+    }
+    .project-card[data-open] {
+      flex-grow: var(--open);
+    }
+  }
+  /* With a mouse on a large screen, the cards are panels, and the one that was pointed at last is open. */
+  @media (min-width: 1051px) and (hover: hover) {
+    .home-page:not(.is-playing) .range-stage {
+      container-type: inline-size;
+    }
+    .home-page:not(.is-playing) .project-grid {
+      --gap: 16px;
+      --pad: 16px;
+      --move: 0.35s ease-in-out;
+      display: flex;
+      gap: var(--gap);
+      height: 540px;
+      .project-card {
+        transition: flex-grow var(--move);
+      }
+      .project-hole {
+        height: 100%;
+        aspect-ratio: auto;
+      }
+      .preview img {
+        object-position: center;
+      }
+      .logo {
+        padding-top: 110px;
+      }
+      .logo img {
+        height: 120px;
+        max-width: min(80%, 380px);
+      }
+      .project-copy {
+        padding: 80px var(--pad) 22px;
+      }
+      .project-title,
+      .project-dates {
+        white-space: nowrap;
+      }
+      .project-dates {
+        font-size: 12px;
+      }
+      .project-more {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          grid-template-rows var(--move),
+          opacity 0.15s,
+          visibility 0.35s;
+      }
+      /* As wide as an open panel, so its lines don't rewrap while the panel moves. */
+      .project-more > div {
+        width: calc(
+          (100cqw - var(--closed) * var(--gap)) * var(--open) /
+            (var(--open) + var(--closed)) - 2 * var(--pad)
+        );
+        min-height: 0;
+        overflow: hidden;
+      }
+      [data-open] .project-more {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        visibility: visible;
+        transition:
+          grid-template-rows var(--move),
+          opacity 0.25s 0.15s;
+      }
+      .project-description {
+        display: block;
+        margin: 12px 0 0;
+        font-size: 16px;
+        line-height: 1.6;
+      }
+      .project-stack {
+        margin-top: 16px;
+      }
+    }
+  }
+  /* A closed panel is too narrow for its dates here. */
+  @media (min-width: 1051px) and (max-width: 1340px) and (hover: hover) {
+    .home-page:not(.is-playing) .project-grid .project-dates {
+      height: 0;
+      opacity: 0;
+      transition:
+        height var(--move),
+        opacity 0.15s;
+    }
+    .home-page:not(.is-playing) .project-grid [data-open] .project-dates {
+      height: 20px;
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .home-page .project-grid * {
+      transition: none !important;
     }
   }
 </style>

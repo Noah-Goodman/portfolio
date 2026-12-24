@@ -50,9 +50,12 @@ const hasStory = Boolean(project.body?.trim());
     <header class="project-header" data-project-header>
       <canvas data-header-scene aria-hidden="true"></canvas>
       <div class="header-inner">
-        <a class="back-link" href="/#projects">
+        <a
+          class="back-link"
+          href={kind === "experience" ? "/resume" : "/#projects"}
+        >
           <span aria-hidden="true">←</span>{" "}
-          {kind === "experience" ? "All work" : "All projects"}
+          {kind === "experience" ? "Resume" : "All projects"}
         </a>
         <div data-header-copy>
           <h1>{title}</h1>
@@ -73,9 +76,6 @@ const hasStory = Boolean(project.body?.trim());
           {hasStory && <Content />}
           {!hasStory && !collection && (
             <p class="pending">The full write-up for {title} is coming soon.</p>
-          )}
-          {collection?.length === 0 && (
-            <p class="pending">The project list is coming soon.</p>
           )}
         </div>
       </div>
@@ -110,20 +110,22 @@ const hasStory = Boolean(project.body?.trim());
           ))}
         </ul>
       )}
-      <nav class="more-projects" aria-label="More work">
-        {previous && (
-          <a href={entryPath(previous)}>
-            <span>← Previous</span>
-            <strong>{previous.data.title}</strong>
-          </a>
-        )}
-        {next && (
-          <a class="next" href={entryPath(next)}>
-            <span>Next →</span>
-            <strong>{next.data.title}</strong>
-          </a>
-        )}
-      </nav>
+      {(previous || next) && (
+        <nav class="more-projects" aria-label="More projects">
+          {previous && (
+            <a href={entryPath(previous)}>
+              <span>← Previous</span>
+              <strong>{previous.data.title}</strong>
+            </a>
+          )}
+          {next && (
+            <a class="next" href={entryPath(next)}>
+              <span>Next →</span>
+              <strong>{next.data.title}</strong>
+            </a>
+          )}
+        </nav>
+      )}
     </div>
   </article>
 </Layout>

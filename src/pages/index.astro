@@ -1,10 +1,10 @@
 ---
 import Layout from "../Layout.astro";
-import IncomingRange from "../IncomingRange.astro";
+import HomePage from "../HomePage.astro";
 import { getEntries } from "../data/entries";
-const projects = await getEntries();
+const projects = await getEntries("project");
 ---
 
 <Layout title="Noah Goodman | Software Engineer">
-  <IncomingRange projects={projects} />
+  <HomePage projects={projects} />
 </Layout>
