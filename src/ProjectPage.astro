@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
 import { render } from "astro:content";
 import Layout from "./Layout.astro";
 import ProjectCard from "./components/ProjectCard.astro";
@@ -19,9 +20,23 @@ const {
   placeholder,
   role,
   collection,
+  image,
+  imageAlt,
+  imageFit,
 } = project.data;
 // Until an entry has its own description, its page shows the role instead.
 const summary = placeholder && !collection ? role : description;
+// A preview image is also the picture for shared links. Logos are too small for that.
+const sharePicture =
+  image && imageFit === "preview"
+    ? await getImage({ src: image, format: "jpg" })
+    : undefined;
+const shareImage = sharePicture && {
+  src: sharePicture.src,
+  width: image!.width,
+  height: image!.height,
+  alt: imageAlt ?? `${title} preview`,
+};
 const { Content } = await render(project);
 const hasStory = Boolean(project.body?.trim());
 ---
@@ -29,6 +44,7 @@ const hasStory = Boolean(project.body?.trim());
 <Layout
   title={`${title} | Noah Goodman`}
   description={placeholder ? undefined : description}
+  shareImage={shareImage}
 >
   <article>
     <header class="project-header" data-project-header>

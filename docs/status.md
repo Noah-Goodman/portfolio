@@ -41,7 +41,7 @@ Last updated: December 22, 2026.
 - [x] Choose a design direction: golf scene first.
 - [x] Build the first version of the redesign and replace the default icon.
 - [ ] Get Noah's feedback, then work through [design.md](design.md#what-still-needs-work).
-- [ ] Add a link preview image.
+- [x] Add a link preview image.
 
 ### Launch
 

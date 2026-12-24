@@ -70,10 +70,11 @@ These come from `AGENTS.md`:
 - **Shot animation:** "Play the range" uses the same scene and golfer. The ball flies behind glass that is already broken. The broken openings sit on both sides so the golfer
   stays visible. Clicking an opening goes to that project's page. Older cracks fade so the text is easier to read.
   One dark green bar at the top holds the scroll hint, the shot count and the "Esc to exit" button. There is no bottom bar.
+- **Shared links:** a link to the site shows `public/share-preview.png`, the driving range with Noah's name in the sky. A
+  project with a preview image shows that image instead.
 - **Reduced motion:** the golfer stands still and the animation button is hidden.
 
 ## What still needs work
 
 - Saikawa Lab, Pinned Social, SOFSET, Trny and Personal Projects need an image: a screenshot or a logo.
 - Work experience and projects look the same on the home page, apart from the text.
-- There is no preview image for when the link is shared. It needs the final web address.
