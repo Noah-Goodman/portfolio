@@ -3,14 +3,25 @@ import { golferPoses } from "./art/golfer";
 import { GOLFER } from "./art/golfer-size";
 ---
 
-<svg viewBox={`0 0 ${GOLFER.width} ${GOLFER.height}`} aria-hidden="true" shape-rendering="crispEdges">
+<svg
+  viewBox={`0 0 ${GOLFER.width} ${GOLFER.height}`}
+  aria-hidden="true"
+  shape-rendering="crispEdges"
+>
   {golferPoses.map((paths, index) => (
     <g data-swing-pose={index} style={`opacity:${index === 0 ? 1 : 0}`}>
-      {paths.map(({ fill, d }) => <path fill={fill} d={d} />)}
+      {paths.map(({ fill, d }) => (
+        <path fill={fill} d={d} />
+      ))}
     </g>
   ))}
 </svg>
 
 <style>
-  svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
 </style>

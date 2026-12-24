@@ -11,17 +11,29 @@ import Ball from "./Ball.astro";
   disabled
 >
   <span class="plate" data-cta-plate></span>
-  <span class="words" data-cta-words>Play the Range</span>
+  <span class="words" data-cta-words>
+    Play the Range
+  </span>
   <span class="stuck" data-cta-stuck>
     <Ball />
-    <svg class="triangle" viewBox="0 0 7 9" shape-rendering="crispEdges" aria-hidden="true">
-      <path fill="var(--dark)" d="M0 0h1v9H0zM1 1h2v7H1zM3 2h1v5H3zM4 3h1v3H4zM5 4h1v1H5z" />
+    <svg
+      class="triangle"
+      viewBox="0 0 7 9"
+      shape-rendering="crispEdges"
+      aria-hidden="true"
+    >
+      <path
+        fill="var(--dark)"
+        d="M0 0h1v9H0zM1 1h2v7H1zM3 2h1v5H3zM4 3h1v3H4zM5 4h1v1H5z"
+      />
     </svg>
   </span>
 </button>
 <div class="glass chips" data-cta-chips aria-hidden="true"></div>
 <div class="glass incoming" aria-hidden="true">
-  <div class="ball" data-cta-ball><Ball /></div>
+  <div class="ball" data-cta-ball>
+    <Ball />
+  </div>
 </div>
 
 <style>

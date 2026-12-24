@@ -73,9 +73,24 @@ const sprites: Record<string, string[]> = {
   ],
 };
 
-interface Props { name: string }
+interface Props {
+  name: string;
+}
 const rows = sprites[Astro.props.name] ?? [];
-const path = rows.flatMap((row, y) => [...row].map((char, x) => (char === "#" ? `M${x} ${y}h1v1h-1z` : ""))).join("");
+const path = rows
+  .flatMap((row, y) =>
+    [...row].map((char, x) => (char === "#" ? `M${x} ${y}h1v1h-1z` : "")),
+  )
+  .join("");
 ---
 
-<svg viewBox="0 0 12 12" width="18" height="18" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d={path} /></svg>
+<svg
+  viewBox="0 0 12 12"
+  width="18"
+  height="18"
+  fill="currentColor"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+>
+  <path d={path} />
+</svg>

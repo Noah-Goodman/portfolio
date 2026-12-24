@@ -40,7 +40,10 @@ const resume = profileLinks.find(
       </div>
       <div class="hero-actions" data-hero-actions>
         <a class="pixel-pill orange rounded" href="#projects" data-static-link>
-          See Projects <span class="arrow" aria-hidden="true">↓</span>
+          See Projects{" "}
+          <span class="arrow" aria-hidden="true">
+            ↓
+          </span>
         </a>
         {resume?.href && (
           <a class="pixel-pill rounded" href={resume.href}>
@@ -66,12 +69,16 @@ const resume = profileLinks.find(
     <div class="range-stage" id="range-stage">
       <div class="stage-toolbar">
         <span class="range-title">THE RANGE</span>
-        <span class="scroll-cue" data-scroll-cue>SCROLL TO TAKE A SHOT ↓</span>
+        <span class="scroll-cue" data-scroll-cue>
+          SCROLL TO TAKE A SHOT ↓
+        </span>
         <div class="stage-controls">
           <span class="shot-count" data-shot-count>
             SHOT 1 / {projects.length}
           </span>
-          <button type="button" data-exit-animation>ESC TO EXIT</button>
+          <button type="button" data-exit-animation>
+            ESC TO EXIT
+          </button>
         </div>
       </div>
       <div class="scenery" aria-hidden="true">

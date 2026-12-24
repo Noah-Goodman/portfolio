@@ -29,7 +29,12 @@ const { stack } = project.data;
 >
   <div class="project-hole">
     <div class="card-image">
-      <ProjectImage project={project} sizes={sizes} eager={!link} decorative={link} />
+      <ProjectImage
+        project={project}
+        sizes={sizes}
+        eager={!link}
+        decorative={link}
+      />
     </div>
     <div class="project-copy">
       {link ? (
@@ -39,7 +44,9 @@ const { stack } = project.data;
           </a>
         </h3>
       ) : (
-        <p class="project-title" id={`title-${project.id}`}>{title}</p>
+        <p class="project-title" id={`title-${project.id}`}>
+          {title}
+        </p>
       )}
       {detail && <p class="project-detail">{detail}</p>}
       {entry?.dates && <p class="project-dates">{entry.dates}</p>}
@@ -51,7 +58,9 @@ const { stack } = project.data;
         </ul>
       )}
     </div>
-    {link && <canvas class="fold" width="0" height="0" data-fold aria-hidden="true" />}
+    {link && (
+      <canvas class="fold" width="0" height="0" data-fold aria-hidden="true" />
+    )}
   </div>
 </article>
 

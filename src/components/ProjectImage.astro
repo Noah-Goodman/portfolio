@@ -16,18 +16,60 @@ const { image, imageAlt, imageFit, imageBackground, title } = project.data;
 const art = image ? null : drawPlaceholder();
 ---
 
-<div class:list={["project-image", image && imageFit]} style={image && imageBackground ? { background: imageBackground } : undefined}>
-  {image && <Image src={image} alt={decorative ? "" : imageAlt ?? `${title} preview`} widths={[480, 800, 1280]} sizes={sizes} loading={eager ? "eager" : "lazy"} />}
+<div
+  class:list={["project-image", image && imageFit]}
+  style={image && imageBackground ? { background: imageBackground } : undefined}
+>
+  {image && (
+    <Image
+      src={image}
+      alt={decorative ? "" : (imageAlt ?? `${title} preview`)}
+      widths={[480, 800, 1280]}
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+    />
+  )}
   {art && (
-    <svg viewBox={`0 0 ${art.width} ${art.height}`} preserveAspectRatio="xMidYMin slice" aria-hidden="true" shape-rendering="crispEdges">
-      {art.paths.map(({ fill, d }) => <path fill={fill} d={d} />)}
+    <svg
+      viewBox={`0 0 ${art.width} ${art.height}`}
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+      shape-rendering="crispEdges"
+    >
+      {art.paths.map(({ fill, d }) => (
+        <path fill={fill} d={d} />
+      ))}
     </svg>
   )}
 </div>
 
 <style>
-  .project-image { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--pine); }
-  .project-image :global(img), svg { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  .logo { display: grid; grid-template-rows: 100%; place-items: center; background: #fffdf5; }
-  .logo :global(img) { width: auto; max-width: 80%; height: 40%; object-fit: contain; object-position: center; }
+  .project-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--pine);
+  }
+  .project-image :global(img),
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .logo {
+    display: grid;
+    grid-template-rows: 100%;
+    place-items: center;
+    background: #fffdf5;
+  }
+  .logo :global(img) {
+    width: auto;
+    max-width: 80%;
+    height: 40%;
+    object-fit: contain;
+    object-position: center;
+  }
 </style>

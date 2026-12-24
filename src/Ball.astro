@@ -26,12 +26,16 @@ const colors: Record<string, string> = {
 };
 
 const pixels = sprite.flatMap((row, y) =>
-  [...row].flatMap((char, x) => (char in colors ? [{ x, y, fill: colors[char] }] : [])),
+  [...row].flatMap((char, x) =>
+    char in colors ? [{ x, y, fill: colors[char] }] : [],
+  ),
 );
 ---
 
 <svg viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
-  {pixels.map(({ x, y, fill }) => <rect x={x} y={y} width="1" height="1" fill={fill} />)}
+  {pixels.map(({ x, y, fill }) => (
+    <rect x={x} y={y} width="1" height="1" fill={fill} />
+  ))}
 </svg>
 
 <style>

@@ -20,29 +20,135 @@
     /* Only for Noah's name. */
     --pixel: "Press Start 2P", monospace;
   }
-  * { box-sizing: border-box; }
-  html { background: var(--dark); color: var(--cream); font-family: var(--mono); scroll-padding-top: calc(var(--topbar-height) + 20px); }
-  body { margin: 0; }
-  button, a, input { -webkit-tap-highlight-color: transparent; }
-  button { font: inherit; cursor: pointer; }
-  a { color: inherit; }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: var(--mono);
+    scroll-padding-top: calc(var(--topbar-height) + 20px);
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+  }
   /* DM Mono weights: 500 for names, headings, labels and buttons; 400 for reading text; 300 for side details. It has no bold. */
-  strong, b, th { font-weight: 500; }
-  a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; }
+  strong,
+  b,
+  th {
+    font-weight: 500;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 5px;
+  }
   /* A pill drawn in steps of 4px. Its color bands are mixed from --top and --bottom. Each line between two bands starts 4px
      higher on the left and moves down after 17% of the width for the bottom line, 34% for the next one up, and so on.
      Heights are a multiple of 8px, because each band is 8px tall. */
-  .pixel-pill { --top: #fffaf0; --bottom: #e0cf9c; position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border: 0; background: none; color: var(--dark); font: 500 14px/1.4 var(--mono); text-decoration: none; white-space: nowrap; }
-  .pixel-pill.orange { --top: #ffc08f; --bottom: #e2703a; }
-  .pixel-pill.green { --top: #4b8a73; --bottom: var(--dark); color: #fff; }
-  .pixel-pill.short { height: 32px; padding: 0 16px; }
-  .pixel-pill::before, .pixel-pill::after { content: ""; position: absolute; z-index: -1; }
-  .pixel-pill::before { inset: -4px; background: var(--dark); }
+  .pixel-pill {
+    --top: #fffaf0;
+    --bottom: #e0cf9c;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 20px;
+    border: 0;
+    background: none;
+    color: var(--dark);
+    font: 500 14px/1.4 var(--mono);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .pixel-pill.orange {
+    --top: #ffc08f;
+    --bottom: #e2703a;
+  }
+  .pixel-pill.green {
+    --top: #4b8a73;
+    --bottom: var(--dark);
+    color: #fff;
+  }
+  .pixel-pill.short {
+    height: 32px;
+    padding: 0 16px;
+  }
+  .pixel-pill::before,
+  .pixel-pill::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+  }
+  .pixel-pill::before {
+    inset: -4px;
+    background: var(--dark);
+  }
   /* Black, because the lowest green band is the same color as the usual outline. */
-  .pixel-pill.green::before { background: #000; }
-  .pixel-pill::after { inset: 0; background-repeat: no-repeat; transition: filter .15s; }
-  .pixel-pill:hover::after { filter: brightness(1.1); }
-  .pixel-pill::before { clip-path: polygon(calc(100% - 20px) 0, calc(100% - 20px) 4px, calc(100% - 12px) 4px, calc(100% - 12px) 8px, calc(100% - 8px) 8px, calc(100% - 8px) 12px, calc(100% - 4px) 12px, calc(100% - 4px) 20px, 100% 20px, 100% 36px, calc(100% - 4px) 36px, calc(100% - 4px) 44px, calc(100% - 8px) 44px, calc(100% - 8px) 48px, calc(100% - 12px) 48px, calc(100% - 12px) 52px, calc(100% - 20px) 52px, calc(100% - 20px) 56px, 20px 56px, 20px 52px, 12px 52px, 12px 48px, 8px 48px, 8px 44px, 4px 44px, 4px 36px, 0 36px, 0 20px, 4px 20px, 4px 12px, 8px 12px, 8px 8px, 12px 8px, 12px 4px, 20px 4px, 20px 0); }
+  .pixel-pill.green::before {
+    background: #000;
+  }
+  .pixel-pill::after {
+    inset: 0;
+    background-repeat: no-repeat;
+    transition: filter 0.15s;
+  }
+  .pixel-pill:hover::after {
+    filter: brightness(1.1);
+  }
+  .pixel-pill::before {
+    clip-path: polygon(
+      calc(100% - 20px) 0,
+      calc(100% - 20px) 4px,
+      calc(100% - 12px) 4px,
+      calc(100% - 12px) 8px,
+      calc(100% - 8px) 8px,
+      calc(100% - 8px) 12px,
+      calc(100% - 4px) 12px,
+      calc(100% - 4px) 20px,
+      100% 20px,
+      100% 36px,
+      calc(100% - 4px) 36px,
+      calc(100% - 4px) 44px,
+      calc(100% - 8px) 44px,
+      calc(100% - 8px) 48px,
+      calc(100% - 12px) 48px,
+      calc(100% - 12px) 52px,
+      calc(100% - 20px) 52px,
+      calc(100% - 20px) 56px,
+      20px 56px,
+      20px 52px,
+      12px 52px,
+      12px 48px,
+      8px 48px,
+      8px 44px,
+      4px 44px,
+      4px 36px,
+      0 36px,
+      0 20px,
+      4px 20px,
+      4px 12px,
+      8px 12px,
+      8px 8px,
+      12px 8px,
+      12px 4px,
+      20px 4px,
+      20px 0
+    );
+  }
   .pixel-pill::after {
     --band-1: color-mix(in srgb, var(--bottom) 0%, var(--top));
     --band-2: color-mix(in srgb, var(--bottom) 20%, var(--top));
@@ -56,15 +162,102 @@
       linear-gradient(var(--band-4) 0 100%),
       linear-gradient(var(--band-5) 0 100%),
       linear-gradient(var(--band-6) 0 100%),
-      linear-gradient(var(--band-1) 0px 8px, var(--band-2) 8px 16px, var(--band-3) 16px 24px, var(--band-4) 24px 32px, var(--band-5) 32px 40px, var(--band-6) 40px 48px);
-    background-position: 0 4px, 0 12px, 0 20px, 0 28px, 0 36px, 0 0;
-    background-size: 85% 4px, 68% 4px, 51% 4px, 34% 4px, 17% 4px, auto;
-    clip-path: polygon(calc(100% - 16px) 0, calc(100% - 16px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 8px, calc(100% - 4px) 8px, calc(100% - 4px) 16px, 100% 16px, 100% 32px, calc(100% - 4px) 32px, calc(100% - 4px) 40px, calc(100% - 8px) 40px, calc(100% - 8px) 44px, calc(100% - 16px) 44px, calc(100% - 16px) 48px, 16px 48px, 16px 44px, 8px 44px, 8px 40px, 4px 40px, 4px 32px, 0 32px, 0 16px, 4px 16px, 4px 8px, 8px 8px, 8px 4px, 16px 4px, 16px 0);
+      linear-gradient(
+        var(--band-1) 0px 8px,
+        var(--band-2) 8px 16px,
+        var(--band-3) 16px 24px,
+        var(--band-4) 24px 32px,
+        var(--band-5) 32px 40px,
+        var(--band-6) 40px 48px
+      );
+    background-position:
+      0 4px,
+      0 12px,
+      0 20px,
+      0 28px,
+      0 36px,
+      0 0;
+    background-size:
+      85% 4px,
+      68% 4px,
+      51% 4px,
+      34% 4px,
+      17% 4px,
+      auto;
+    clip-path: polygon(
+      calc(100% - 16px) 0,
+      calc(100% - 16px) 4px,
+      calc(100% - 8px) 4px,
+      calc(100% - 8px) 8px,
+      calc(100% - 4px) 8px,
+      calc(100% - 4px) 16px,
+      100% 16px,
+      100% 32px,
+      calc(100% - 4px) 32px,
+      calc(100% - 4px) 40px,
+      calc(100% - 8px) 40px,
+      calc(100% - 8px) 44px,
+      calc(100% - 16px) 44px,
+      calc(100% - 16px) 48px,
+      16px 48px,
+      16px 44px,
+      8px 44px,
+      8px 40px,
+      4px 40px,
+      4px 32px,
+      0 32px,
+      0 16px,
+      4px 16px,
+      4px 8px,
+      8px 8px,
+      8px 4px,
+      16px 4px,
+      16px 0
+    );
   }
   @supports (width: round(1px, 1px)) {
-    .pixel-pill::after { background-size: round(85%, 4px) 4px, round(68%, 4px) 4px, round(51%, 4px) 4px, round(34%, 4px) 4px, round(17%, 4px) 4px, auto; }
+    .pixel-pill::after {
+      background-size:
+        round(85%, 4px) 4px,
+        round(68%, 4px) 4px,
+        round(51%, 4px) 4px,
+        round(34%, 4px) 4px,
+        round(17%, 4px) 4px,
+        auto;
+    }
   }
-  .pixel-pill.short::before { clip-path: polygon(calc(100% - 12px) 0, calc(100% - 12px) 4px, calc(100% - 8px) 4px, calc(100% - 8px) 8px, calc(100% - 4px) 8px, calc(100% - 4px) 12px, 100% 12px, 100% 28px, calc(100% - 4px) 28px, calc(100% - 4px) 32px, calc(100% - 8px) 32px, calc(100% - 8px) 36px, calc(100% - 12px) 36px, calc(100% - 12px) 40px, 12px 40px, 12px 36px, 8px 36px, 8px 32px, 4px 32px, 4px 28px, 0 28px, 0 12px, 4px 12px, 4px 8px, 8px 8px, 8px 4px, 12px 4px, 12px 0); }
+  .pixel-pill.short::before {
+    clip-path: polygon(
+      calc(100% - 12px) 0,
+      calc(100% - 12px) 4px,
+      calc(100% - 8px) 4px,
+      calc(100% - 8px) 8px,
+      calc(100% - 4px) 8px,
+      calc(100% - 4px) 12px,
+      100% 12px,
+      100% 28px,
+      calc(100% - 4px) 28px,
+      calc(100% - 4px) 32px,
+      calc(100% - 8px) 32px,
+      calc(100% - 8px) 36px,
+      calc(100% - 12px) 36px,
+      calc(100% - 12px) 40px,
+      12px 40px,
+      12px 36px,
+      8px 36px,
+      8px 32px,
+      4px 32px,
+      4px 28px,
+      0 28px,
+      0 12px,
+      4px 12px,
+      4px 8px,
+      8px 8px,
+      8px 4px,
+      12px 4px,
+      12px 0
+    );
+  }
   .pixel-pill.short::after {
     --band-1: color-mix(in srgb, var(--bottom) 0%, var(--top));
     --band-2: color-mix(in srgb, var(--bottom) 33.33%, var(--top));
@@ -74,17 +267,106 @@
       linear-gradient(var(--band-2) 0 100%),
       linear-gradient(var(--band-3) 0 100%),
       linear-gradient(var(--band-4) 0 100%),
-      linear-gradient(var(--band-1) 0px 8px, var(--band-2) 8px 16px, var(--band-3) 16px 24px, var(--band-4) 24px 32px);
-    background-position: 0 4px, 0 12px, 0 20px, 0 0;
-    background-size: 51% 4px, 34% 4px, 17% 4px, auto;
-    clip-path: polygon(calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 24px, calc(100% - 4px) 24px, calc(100% - 4px) 28px, calc(100% - 8px) 28px, calc(100% - 8px) 32px, 8px 32px, 8px 28px, 4px 28px, 4px 24px, 0 24px, 0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0);
+      linear-gradient(
+        var(--band-1) 0px 8px,
+        var(--band-2) 8px 16px,
+        var(--band-3) 16px 24px,
+        var(--band-4) 24px 32px
+      );
+    background-position:
+      0 4px,
+      0 12px,
+      0 20px,
+      0 0;
+    background-size:
+      51% 4px,
+      34% 4px,
+      17% 4px,
+      auto;
+    clip-path: polygon(
+      calc(100% - 8px) 0,
+      calc(100% - 8px) 4px,
+      calc(100% - 4px) 4px,
+      calc(100% - 4px) 8px,
+      100% 8px,
+      100% 24px,
+      calc(100% - 4px) 24px,
+      calc(100% - 4px) 28px,
+      calc(100% - 8px) 28px,
+      calc(100% - 8px) 32px,
+      8px 32px,
+      8px 28px,
+      4px 28px,
+      4px 24px,
+      0 24px,
+      0 8px,
+      4px 8px,
+      4px 4px,
+      8px 4px,
+      8px 0
+    );
   }
   @supports (width: round(1px, 1px)) {
-    .pixel-pill.short::after { background-size: round(51%, 4px) 4px, round(34%, 4px) 4px, round(17%, 4px) 4px, auto; }
+    .pixel-pill.short::after {
+      background-size:
+        round(51%, 4px) 4px,
+        round(34%, 4px) 4px,
+        round(17%, 4px) 4px,
+        auto;
+    }
   }
   /* A rounded rectangle: the same button with smaller corners, at either height. */
-  .pixel-pill.rounded::before { clip-path: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px); }
-  .pixel-pill.rounded::after { clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px); }
-  ::selection { color: var(--dark); background: var(--orange); }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pixel-pill.rounded::before {
+    clip-path: polygon(
+      8px 0,
+      calc(100% - 8px) 0,
+      calc(100% - 8px) 4px,
+      calc(100% - 4px) 4px,
+      calc(100% - 4px) 8px,
+      100% 8px,
+      100% calc(100% - 8px),
+      calc(100% - 4px) calc(100% - 8px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 8px) calc(100% - 4px),
+      calc(100% - 8px) 100%,
+      8px 100%,
+      8px calc(100% - 4px),
+      4px calc(100% - 4px),
+      4px calc(100% - 8px),
+      0 calc(100% - 8px),
+      0 8px,
+      4px 8px,
+      4px 4px,
+      8px 4px
+    );
+  }
+  .pixel-pill.rounded::after {
+    clip-path: polygon(
+      4px 0,
+      calc(100% - 4px) 0,
+      calc(100% - 4px) 4px,
+      100% 4px,
+      100% calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px),
+      calc(100% - 4px) 100%,
+      4px 100%,
+      4px calc(100% - 4px),
+      0 calc(100% - 4px),
+      0 4px,
+      4px 4px
+    );
+  }
+  ::selection {
+    color: var(--dark);
+    background: var(--orange);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 </style>
