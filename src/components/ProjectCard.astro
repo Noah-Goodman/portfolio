@@ -21,7 +21,7 @@ const { stack } = project.data;
 ---
 
 <article
-  class:list={["project-card", link && "linked"]}
+  class="project-card"
   id={`project-${project.id}`}
   data-project-card
   data-title={project.data.title}
@@ -110,14 +110,6 @@ const { stack } = project.data;
     right: 0;
     image-rendering: pixelated;
     pointer-events: none;
-  }
-  @media (hover: hover) {
-    .linked {
-      transition: transform 0.2s ease-out;
-    }
-    .linked:hover {
-      transform: scale(1.025);
-    }
   }
   /* The title link covers the whole card, or the whole opening in the glass. */
   .project-link {
@@ -242,15 +234,8 @@ const { stack } = project.data;
       padding: 80px 20px 20px;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .linked {
-      transition: none;
-    }
-  }
   /* While the range plays, each card is an opening in the glass. */
   :global(.is-playing) .project-card {
-    transform: none;
-    transition: none;
     position: absolute;
     width: var(--hole-size);
     height: var(--hole-size);
